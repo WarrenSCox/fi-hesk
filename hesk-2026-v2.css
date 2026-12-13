@@ -300,3 +300,10 @@ body .header .user__name,
 body .header .user__name p,
 body .header .user__name p span { color: #FFFFFF !important; }
 body .header .user__ava { background: #59DB7C !important; color: #153430 !important; }
+
+/* Hide duplicate mobile menu on desktop */
+@media screen and (min-width: 900px) {
+    header.header .header__menu {
+        display: none !important;
+    }
+}
