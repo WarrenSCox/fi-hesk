@@ -1,98 +1,247 @@
+/* Hide original desktop header */
+header.header .header__left,
+header.header .header__right {
+    display: none !important;
+}
+
+/* Force mobile header to display */
+header.header .header__mobile {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* Keep header visible and full width */
+header.header {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* Make mobile menu and controls visible */
+header.header .header__menu,
+header.header .navbar__logo,
+header.header .header__mobile_actions {
+    display: flex !important;
+    visibility: visible !important;
+    align-items: center !important;
+}
 .block--timer.canned-options .selectize-dropdown-content {
     max-height: 400px !important;
 }
-.param.calendar .calendar--button button {
-    background-color: var(--fi-deep);
-    color: var(--fi-white);
-    border-radius: var(--fi-radius);
+.filters__listing .btn {
+    border-radius: 10px !important;
 }
-.checkbox-custom [type='checkbox']:not(:checked)+label,
-.checkbox-custom [type='checkbox']:checked+label,
-.radio-custom [type='radio']:checked+label,
-.radio-custom [type='radio']:not(:checked)+label {
-    color: var(--fi-deep);
-}
-.checkbox-custom [type='checkbox']:checked+label:before,
-.checkbox-custom [type='checkbox']:not(:checked)+label:before {
-    border: 1px solid var(--fi-deep);
-    border-radius: 4px;
-}
-.pagination__amount { color: var(--fi-deep); }
-
-/* Visible keyboard focus; double ring works on light and dark surfaces. */
-a:focus-visible, button:focus-visible, input:focus-visible,
-textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible,
-.checkbox-custom input:focus-visible + label,
-.radio-custom input:focus-visible + label,
-.selectize-control .selectize-input.focus {
-    outline: 2px solid var(--fi-white) !important;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 5px var(--fi-deep) !important;
-}
-.header a:focus-visible, .header button:focus-visible,
-.main-menu a:focus-visible {
-    outline-color: var(--fi-highlight) !important;
+.btn-full {
+    border-radius: 10px;
 }
 
-/* Ticket tables */
+.btn--blue-border, .btn-full {
+        border-radius: 10px;
+    }
+selectize-control .selectize-input {
+    border-radius: 10px !important;
+}
+.form input.form-control, .form textarea.form-control {
+    border-radius: 10px;
+}
+.main-menu {
+    background-color: #25b14b;
+    color: white;
+}
+
+.listitem__caption {
+    font-weight: 900;
+    font-size: large;
+}
+
+.header,
+.main__content {
+    background-color: #f8f9fa;
+}
+
+.btn-full {
+    background-color: #ffc107;
+    color: black;
+    font-weight: 900;
+    font-size: 16px;
+    border: none;
+}
+
+.btn-full:hover {
+    background-color: transparent;
+    color: rgb(255, 255, 255);
+    opacity: 0.75;
+}
+
+table thead th {
+    font-family: 'JosefinSansBold', sans-serif !important;
+    font-weight: bold !important;
+}
+
 .table thead {
-    background-color: var(--fi-deep);
-    color: var(--fi-white);
+    background-color: rgba(37, 177, 75);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 900;
     text-transform: none;
 }
-table thead th {
-    font-family: var(--fi-font) !important;
-    font-weight: 600 !important;
-}
-.table thead th, .table thead th a {
-    color: var(--fi-white);
-}
-.table thead th:not(:first-child) {
-    border-left: 1px solid #56736A;
-}
-.table tbody td:not(:first-child) {
-    border-left: 1px solid var(--fi-border);
-}
-.table tbody tr {
-    background-color: var(--fi-white);
-    color: var(--fi-deep);
-    border-bottom: 1px solid var(--fi-border);
-}
-.table tbody tr:nth-child(even) { background-color: var(--fi-row-alt); }
-.table tbody td { color: var(--fi-deep); }
-.table tbody tr:hover { background-color: var(--fi-pale); }
 
-/* Preserve ticket column sizing from the supplied stylesheet. */
-.main__content.tickets .table th:nth-child(2),
-.main__content.tickets .table td:nth-child(2) {
-    border: 1px solid var(--fi-border);
+.table thead th:not(:first-child),
+.table tbody td:not(:first-child) {
+    border-left: 1px solid #9f9f9f;
+}
+
+.table tbody tr {
+    background-color: rgba(40, 167, 69, 0.06);
+    color: black;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: rgb(40 167 69 / 13%);
+}
+
+.table tbody td {
+    color: black;
+}
+
+.table tbody tr:hover {
+    background-color: transparent;
+}
+
+.filters__listing .btn.is-selected {
+    border-color: white;
+    box-shadow: 0 2px 8px 0 rgba(38, 40, 42, 0.1);
+    background-color: #25b14b;
+}
+
+.btn-transparent:hover {
+    background-color: #25b14b;
+    border: 1px solid #133e5e;
+}
+
+.btn-transparent:hover {
+    background-color: #25b14b;
+    border: 1px solid #ffff;
+    border-color;: #ffff !important;
+}
+.btn-full:hover {
+    background-color: #ffc107;
+    color: black;
+    opacity: 0.8;
+}
+
+.btn--blue-border {
+      color: black;
+    font-weight: 600;
+    background-color: #ffc107;
+    border: none;
+    font-size: medium;
+}
+
+.btn--blue-border:hover {
+    border-color: none;
+    background-color: #ffc107;
+    color: none;
+    opacity: 0.8;
+}
+
+.form input.form-control, .form textarea.form-control {
+    border: solid 1px #b3b3b3;
+    -webkit-appearance: none;
+    outline: none;
+    color: none;
+    background: #ededed;
+}
+
+.btn-transparent {
+    border: 1px solid #b3b3b3;
+}
+
+.header .profile__item.profile__item--mail {
+    display: none;
+}
+
+.header .user__ava {
+    background-color: rgba(37, 177, 75);
+}
+
+.header .user__name p span {
+    color: black;
+}
+
+.header .icon:hover {
+    fill: black;
+}
+
+.checkbox-custom [type='checkbox']:not(:checked)+label {
+    color: black;
+}
+
+.pagination__amount {
+    color: black;
+}
+
+.selectize-control .selectize-input {
+    border-radius: 12px;
+    border: solid 1px #b3b3b3;
+}
+
+.selectize-dropdown, .selectize-input, .selectize-input input {
+    color: black;
+}
+
+.param.calendar .calendar--button button {
+    background-color: rgba(37, 177, 75);
+    border-radius: 12px;
+}
+
+.selectize-control .selectize-dropdown .option.active {
+    background-color: #b3b3b3;
+}
+
+.radio-custom [type='radio']:checked+label, .radio-custom [type='radio']:not(:checked)+label {
+    color: black;
+}
+
+.radio-custom [type='radio']:checked+label {
+    color: none;
+}
+
+a {
+    color: black;
+}
+
+.wrapper {
+    color: black;
+}
+
+.checkbox-custom [type='checkbox']:checked+label {
+    color: black;
+}
+
+.checkbox-custom [type='checkbox']:checked+label:before, .checkbox-custom [type='checkbox']:not(:checked)+label:before {
+    border: 1px solid black;
+    border-radius: 4px;
+}
+
+.link {
+    color: black;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid #b3b3b3;
+}
+
+.main__content.tickets .table th:nth-child(2), .main__content.tickets .table td:nth-child(2) {
+    border: solid 1px #b3b3b3;
     max-width: 105px;
 }
+
 @media screen and (max-width: 899px) {
-    .main__content.tickets table th:nth-child(3),
-    .main__content.tickets table td:nth-child(3) { max-width: 85px; }
-}
-
-/* Official FI logos. URLs are relative to this external stylesheet.
-   The supplied PNGs include official transparent clear space.
-   Assumes the existing HESK navbar logo is an img element. */
-header.header .navbar__logo img {
-    content: url("./Fi_Logo_Horizontal_Highlight_RGB.png");
-    display: block;
-    width: 335px;
-    max-width: 100%;
-    height: auto;
-    max-height: none;
-    object-fit: contain;
-}
-
-@media screen and (max-width: 600px) {
-    header.header .navbar__logo img {
-        content: url("./Fi_Logo_Stacked_Highlight_RGB.png");
-        width: 160px;
-        max-width: 100%;
-        height: auto;
+    .main__content.tickets table th:nth-child(3), .main__content.tickets table td:nth-child(3) {
+        max-width: 85px;
     }
 }
