@@ -1,0 +1,392 @@
+/* First Intuition | HESK custom theme | December 2026
+   Replacement for the supplied custom CSS, not HESK's core stylesheet.
+   Logo: official Highlight SVGs hosted alongside hesk.css on GitHub Pages.
+   v6: official vector logos; all v5 styling preserved.
+   DM Sans variable font is loaded from the approved asset repository, with Arial fallback.
+*/
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('https://warrenscox.github.io/fi-hesk/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+/* Preserve the existing always-mobile header behaviour. */
+header.header .header__left,
+header.header .header__right {
+    display: none !important;
+}
+header.header .header__mobile {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+header.header {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+header.header .header__menu,
+header.header .navbar__logo,
+header.header .header__mobile_actions {
+    display: flex !important;
+    visibility: visible !important;
+    align-items: center !important;
+}
+
+/* Typography and workspace */
+body, .wrapper {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+button, input, textarea, select,
+.selectize-control, .selectize-input, .selectize-dropdown {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content { background-color: #F5F8F6 !important; }
+.listitem__caption {
+    font-weight: 600 !important;
+    font-size: large;
+    color: #153430 !important;
+}
+a, .link { color: #153430 !important; }
+
+/* Deep green navigation; keep light dropdown panels legible. */
+.header, .main-menu {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+}
+.header .header__menu,
+.header .header__mobile_actions,
+.header .navbar__logo,
+.header .user__name p span {
+    color: #FFFFFF !important;
+}
+.header .header__menu > a,
+.header .header__mobile_actions > a,
+.header .header__menu > button,
+.header .header__mobile_actions > button,
+.main-menu a {
+    color: #59DB7C !important;
+}
+.header .header__menu > .icon,
+.header .header__menu > a > .icon,
+.header .header__menu > button > .icon,
+.header .header__mobile_actions > .icon,
+.header .header__mobile_actions > a > .icon,
+.header .header__mobile_actions > button > .icon {
+    fill: #59DB7C !important;
+}
+.main-menu a:hover { color: #FFFFFF !important; }
+.header .header__menu > a:hover > .icon,
+.header .header__mobile_actions > a:hover > .icon,
+.header .header__mobile_actions > button:hover > .icon {
+    fill: #FFFFFF !important;
+}
+.header .profile__item.profile__item--mail { display: none; }
+.header .user__ava {
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+}
+.header .navbar__logo { min-width: 0; }
+.header .navbar__logo img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Primary buttons */
+.btn-full, .btn--blue-border {
+    border-radius: 10px !important;
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+    font-weight: 600 !important;
+    font-size: 16px;
+    border: 1px solid #153430 !important;
+}
+.btn-full:hover, .btn--blue-border:hover {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+    opacity: 1;
+}
+.btn-transparent {
+    border: 1px solid #72877E !important;
+    border-radius: 10px !important;
+}
+.btn-transparent:hover {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+.filters__listing .btn { border-radius: 10px !important; }
+.filters__listing .btn.is-selected {
+    border-color: #153430 !important;
+    box-shadow: 0 2px 8px rgba(21, 52, 48, .12);
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+}
+
+/* Forms, search and selectize dropdowns */
+.form input.form-control, .form textarea.form-control {
+    border: 1px solid #72877E !important;
+    border-radius: 10px !important;
+    color: #153430 !important;
+    background: #FFFFFF !important;
+}
+.selectize-control .selectize-input {
+    border-radius: 10px !important;
+    border: 1px solid #72877E !important;
+    background-color: #FFFFFF !important;
+}
+.selectize-dropdown, .selectize-input, .selectize-input input {
+    color: #153430 !important;
+}
+.selectize-control .selectize-dropdown .option.active {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+}
+.block--timer.canned-options .selectize-dropdown-content {
+    max-height: 400px !important;
+}
+.param.calendar .calendar--button button {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+.checkbox-custom [type='checkbox']:not(:checked)+label,
+.checkbox-custom [type='checkbox']:checked+label,
+.radio-custom [type='radio']:checked+label,
+.radio-custom [type='radio']:not(:checked)+label {
+    color: #153430 !important;
+}
+.checkbox-custom [type='checkbox']:checked+label:before,
+.checkbox-custom [type='checkbox']:not(:checked)+label:before {
+    border: 1px solid #153430 !important;
+    border-radius: 4px !important;
+}
+.pagination__amount { color: #153430 !important; }
+
+/* Visible keyboard focus; double ring works on light and dark surfaces. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible,
+.checkbox-custom input:focus-visible + label,
+.radio-custom input:focus-visible + label,
+.selectize-control .selectize-input.focus {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #153430 !important;
+}
+.header a:focus-visible, .header button:focus-visible,
+.main-menu a:focus-visible {
+    outline-color: #59DB7C !important;
+}
+
+/* Ticket tables */
+.table thead {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 600 !important;
+    text-transform: none;
+}
+table thead th {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-weight: 600 !important;
+}
+.table thead th, .table thead th a {
+    color: #FFFFFF !important;
+}
+.table thead th:not(:first-child) {
+    border-left: 1px solid #56736A !important;
+}
+.table tbody td:not(:first-child) {
+    border-left: 1px solid #A5B8AD !important;
+}
+.table tbody tr {
+    background-color: #FFFFFF !important;
+    color: #153430 !important;
+    border-bottom: 1px solid #A5B8AD !important;
+}
+.table tbody tr:nth-child(even) { background-color: #EDF6F0 !important; }
+.table tbody td { color: #153430 !important; }
+.table tbody tr:hover { background-color: #C9F6DF !important; }
+
+/* Preserve ticket column sizing from the supplied stylesheet. */
+.main__content.tickets .table th:nth-child(2),
+.main__content.tickets .table td:nth-child(2) {
+    border: 1px solid #A5B8AD !important;
+    max-width: 105px;
+}
+@media screen and (max-width: 899px) {
+    .main__content.tickets table th:nth-child(3),
+    .main__content.tickets table td:nth-child(3) { max-width: 85px; }
+}
+
+/* Explicit surfaces: HESK may style individual cells rather than rows. */
+body .header,
+body header.header,
+body .header .header__mobile,
+body .main-menu {
+    background: #153430 !important;
+    color: #FFFFFF !important;
+}
+body .main-menu a,
+body .main-menu a .icon {
+    color: #C9F6DF !important;
+    fill: #C9F6DF !important;
+}
+body .main-menu a:hover,
+body .main-menu a.active,
+body .main-menu a.is-active,
+body .main-menu a[aria-current="page"] {
+    color: #59DB7C !important;
+    background-color: #214740 !important;
+}
+body .main-menu a:hover .icon,
+body .main-menu a.active .icon,
+body .main-menu a.is-active .icon {
+    fill: #59DB7C !important;
+}
+body .main__content { background: #F5F8F6 !important; }
+body .table thead,
+body .table thead tr,
+body .table thead th,
+body .table thead td {
+    background: #153430 !important;
+    color: #FFFFFF !important;
+}
+body .table thead th a,
+body .table thead th span,
+body .table thead th label,
+body .table thead th button {
+    color: #FFFFFF !important;
+}
+body .table thead th .icon { fill: #FFFFFF !important; }
+body .table tbody tr > td { background-color: #FFFFFF !important; }
+body .table tbody tr:nth-child(even) > td { background-color: #EDF6F0 !important; }
+body .table tbody tr:hover > td { background-color: #C9F6DF !important; }
+body .btn-full,
+body .btn--blue-border,
+body .filters__listing .btn.is-selected {
+    background: #59DB7C !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+body .btn-full:hover,
+body .btn--blue-border:hover {
+    background: #C9F6DF !important;
+    color: #153430 !important;
+}
+/* Keep existing header controls visible on the dark surface. */
+body .header .user__name,
+body .header .user__name p,
+body .header .user__name p span { color: #FFFFFF !important; }
+body .header .user__ava { background: #59DB7C !important; color: #153430 !important; }
+
+/* Hide duplicate mobile menu on desktop; preserve mobile navigation. */
+@media screen and (min-width: 900px) {
+    header.header .header__menu {
+        display: none !important;
+    }
+}
+
+/* v5: lighter, more consistent interface typography. */
+body .main-menu a,
+body .main-menu a span:not(.icon),
+body .main-menu a p {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+body .main-menu .navbar__logo,
+body .main-menu .navbar__logo a {
+    font-size: 18px !important;
+    font-weight: 500 !important;
+}
+body .table thead th,
+body .table thead th a,
+body .table thead th span {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+body .table tbody td,
+body .table tbody td a,
+body .table tbody td span:not(.icon) {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    /* Preserve HESK's existing unread-ticket font-weight rules. */
+}
+body .btn-full, body .btn--blue-border {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+body .filters__listing .btn {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+body .form input.form-control,
+body .form textarea.form-control,
+body .selectize-input,
+body .selectize-input input,
+body .selectize-dropdown {
+    font-size: 14px !important;
+}
+body .listitem__caption {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+/* Replace the duplicate header title visually, without removing its
+   original link or accessible text. The sidebar title stays untouched.
+   Official SVG has generous clear space, so size the artwork
+   within the existing header rather than stretching the image. */
+body header.header .navbar__logo:not(img) {
+    background-image: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Horizontal_Highlight_RGB.svg') !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 340px auto !important;
+    width: 310px !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    flex: 0 1 310px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: -9999px;
+    font-size: 0 !important;
+    color: transparent !important;
+}
+body header.header .navbar__logo:not(img) a,
+body header.header .navbar__logo:not(img) span,
+body header.header .navbar__logo:not(img) p {
+    font-size: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px;
+}
+body header.header .navbar__logo:not(img) img {
+    opacity: 0 !important;
+}
+/* Fallback for markup where the logo class is on the image itself. */
+body header.header img.navbar__logo {
+    content: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Horizontal_Highlight_RGB.svg') !important;
+    width: 310px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+@media screen and (max-width: 899px) {
+    body header.header .navbar__logo:not(img) {
+        background-image: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Stacked_Highlight_RGB.svg') !important;
+        background-size: 130px auto !important;
+        width: 130px !important;
+        flex: 0 1 130px;
+    }
+    body header.header img.navbar__logo {
+        content: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Stacked_Highlight_RGB.svg') !important;
+        width: 130px !important;
+    }
+}
