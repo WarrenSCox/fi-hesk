@@ -1,0 +1,3061 @@
+/* First Intuition | HESK custom theme | December 2026
+   Replacement for the supplied custom CSS, not HESK's core stylesheet.
+   Logo: official Highlight SVGs hosted alongside hesk.css on GitHub Pages.
+   v10: source-audited HESK 3.4.6 theme with reply panel and checkbox fixes.
+   DM Sans variable font is loaded from the approved asset repository, with Arial fallback.
+*/
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('https://warrenscox.github.io/fi-hesk/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+/* v9 source-derived theme layer: colour/font declarations only. */
+th>a,h3>a {
+    color: #153430 !important;
+}
+.icon-actions {
+    fill: #153430 !important;
+}
+.icon-add {
+    fill: #153430 !important;
+}
+.icon-assign-plus {
+    fill: #56736A !important;
+}
+.icon-back {
+    fill: #153430 !important;
+}
+.icon-close {
+    fill: #153430 !important;
+}
+.icon-dismiss {
+    fill: #153430 !important;
+}
+.icon-edit-ticket {
+    fill: #153430 !important;
+}
+.icon-edit {
+    fill: #153430 !important;
+}
+.icon-filters {
+    fill: #153430 !important;
+}
+.icon-info {
+    fill: #64786F !important;
+}
+.icon-inquiries {
+    fill: #64786F !important;
+}
+.icon-label {
+    fill: #64786F !important;
+}
+.icon-log-out {
+    fill: #64786F !important;
+}
+.icon-pause {
+    fill: #64786F !important;
+}
+.icon-pin {
+    fill: #64786F !important;
+}
+.icon-select {
+    fill: #64786F !important;
+}
+.icon-smile-bad {
+    fill: #64786F !important;
+}
+.icon-smile-good {
+    fill: #64786F !important;
+}
+.icon-smile-neutral {
+    fill: #64786F !important;
+}
+.icon-star-stroke {
+    fill: #64786F !important;
+}
+.icon-support {
+    fill: #64786F !important;
+}
+.icon-thumb-up {
+    fill: #64786F !important;
+}
+.icon-thumb-down {
+    fill: #64786F !important;
+}
+.icon-tick {
+    fill: #153430 !important;
+}
+.selectize-dropdown,.selectize-input,.selectize-input input {
+    color: #153430 !important;
+}
+.selectize-dropdown [data-selectable] .highlight {
+    background: rgba(89,219,124,0.25) !important;
+}
+.selectize-dropdown .active {
+    background-color: #EDF6F0 !important;
+    color: #52655D !important;
+}
+.selectize-dropdown .active.create {
+    color: #52655D !important;
+}
+.selectize-control.single .selectize-input:after {
+    border-color: #153430 transparent transparent !important;
+}
+.selectize-input {
+    border: solid 1px #B9C9BF !important;
+}
+.selectize-input.input-active {
+    border: solid 1px #153430 !important;
+}
+.selectize-input:hover {
+    border: solid 1px #64786F !important;
+}
+.selectize-control .selectize-input {
+    border: solid 1px #153430 !important;
+}
+.selectize-control .selectize-dropdown .option {
+    color: #153430 !important;
+}
+.selectize-control .selectize-dropdown .option.active {
+    background-color: #153430 !important;
+}
+.datepicker--cell.-current- {
+    color: #24674D !important;
+}
+.datepicker--cell.-current-.-in-range- {
+    color: #24674D !important;
+}
+.datepicker--cell.-in-range- {
+    background: rgba(89,219,124,0.14) !important;
+}
+.datepicker--cell.-in-range-.-focus- {
+    background-color: rgba(89,219,124,0.25) !important;
+}
+.datepicker--cell.-range-from- {
+    border: 1px solid rgba(36,103,77,0.5) !important;
+    background-color: rgba(89,219,124,0.14) !important;
+}
+.datepicker--cell.-range-to- {
+    border: 1px solid rgba(36,103,77,0.5) !important;
+    background-color: rgba(89,219,124,0.14) !important;
+}
+.datepicker--cell.-selected-,.datepicker--cell.-selected-.-current- {
+    background: #153430 !important;
+}
+.datepicker--cell.-selected-.-focus- {
+    background: #214740 !important;
+}
+.datepicker {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.datepicker--button {
+    color: #24674D !important;
+}
+.datepicker--time-current-hours,.datepicker--time-current-minutes {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.datepicker--time-row input[type=range]:focus::-webkit-slider-thumb {
+    background: #153430 !important;
+    border-color: #153430 !important;
+}
+.datepicker--time-row input[type=range]:focus::-moz-range-thumb {
+    background: #153430 !important;
+    border-color: #153430 !important;
+}
+.datepicker--time-row input[type=range]:focus::-ms-thumb {
+    background: #153430 !important;
+    border-color: #153430 !important;
+}
+.-selected-.datepicker--cell-day.-other-month-,.-selected-.datepicker--cell-year.-other-decade- {
+    background: #24674D !important;
+}
+.-selected-.-focus-.datepicker--cell-day.-other-month-,.-selected-.-focus-.datepicker--cell-year.-other-decade- {
+    background: #214740 !important;
+}
+.-in-range-.datepicker--cell-day.-other-month-,.-in-range-.datepicker--cell-year.-other-decade- {
+    background-color: rgba(89,219,124,0.14) !important;
+}
+.-in-range-.-focus-.datepicker--cell-day.-other-month-,.-in-range-.-focus-.datepicker--cell-year.-other-decade- {
+    background-color: rgba(89,219,124,0.25) !important;
+}
+:root {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+a {
+    color: #153430 !important;
+}
+.link {
+    color: #153430 !important;
+}
+.c_battleship-grey {
+    color: #153430 !important;
+}
+.badge {
+    background-color: #24674D !important;
+}
+.dropdown .icon-chevron-down,.dropdown-select .icon-chevron-down {
+    fill: #153430 !important;
+}
+.dropdown label,.dropdown-select label {
+    color: #153430 !important;
+}
+.dropdown .label,.dropdown-select .label {
+    color: #153430 !important;
+}
+.dropdown .dropdown-list,.dropdown-select .dropdown-list {
+    border: 1px solid #153430 !important;
+}
+.dropdown .dropdown-list .separator,.dropdown-select .dropdown-list .separator {
+    background-color: #DFE9E3 !important;
+}
+.dropdown .dropdown-list>li,.dropdown-select .dropdown-list>li {
+    color: #153430 !important;
+}
+.dropdown .dropdown-list>li a,.dropdown-select .dropdown-list>li a {
+    color: #153430 !important;
+}
+.dropdown .dropdown-list>li svg,.dropdown-select .dropdown-list>li svg {
+    fill: #64786F !important;
+}
+.dropdown .dropdown-list>li:hover,.dropdown-select .dropdown-list>li:hover {
+    background-color: #153430 !important;
+}
+.modal .modal__body .modal__close:hover .icon-close {
+    fill: #153430 !important;
+}
+.modal .modal__body h3 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.modal .modal__body .modal__description {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.dropdown.priority .low {
+    fill: #64786F !important;
+}
+button {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.btn-transparent {
+    border: 1px solid #153430 !important;
+    color: #153430 !important;
+}
+.btn-transparent:hover {
+    background-color: #153430 !important;
+    border: 1px solid #153430 !important;
+}
+.btn.cancel {
+    border: 1px solid #153430 !important;
+    color: #153430 !important;
+}
+.btn-full {
+    background-color: #153430 !important;
+    border: 1px solid #153430 !important;
+}
+.btn-full:hover {
+    background-color: #153430 !important;
+}
+.btn-full.disabled,.btn-full:disabled {
+    border-color: #E8EEEA !important;
+    background-color: #E8EEEA !important;
+    color: #64786F !important;
+}
+.btn--blue {
+    color: #153430 !important;
+}
+.btn-border {
+    border: 1px solid #153430 !important;
+    color: #153430 !important;
+    background-color: #EDF6F0 !important;
+}
+.btn--blue-border {
+    border: 1px solid #153430 !important;
+    color: #153430 !important;
+}
+.btn--blue-border:hover {
+    border-color: #153430 !important;
+    background-color: #153430 !important;
+}
+.btn-banner {
+    background-color: #E8EEEA !important;
+    color: #153430 !important;
+}
+.btn-border .ripple--container span,.btn--blue-border .ripple--container span {
+    background-color: rgba(21,52,48,0.1) !important;
+}
+::-webkit-input-placeholder {
+    color: #153430 !important;
+}
+::-moz-placeholder {
+    color: #64786F !important;
+}
+:-ms-input-placeholder {
+    color: #64786F !important;
+}
+:-moz-placeholder {
+    color: #64786F !important;
+}
+.form textarea.form-control {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.input-group-append--icon:hover .icon {
+    fill: #153430 !important;
+}
+.form-group label {
+    color: #153430 !important;
+}
+.form input.form-control,.form textarea.form-control {
+    border: solid 1px #153430 !important;
+    background-color: #F5F8F6 !important;
+    color: #153430 !important;
+}
+.form select.form-control {
+    border: solid 1px #B9C9BF !important;
+}
+.form input.form-control:-ms-input-placeholder,.form textarea.form-control:-ms-input-placeholder {
+    color: #64786F !important;
+}
+.form input.form-control::placeholder,.form textarea.form-control::placeholder {
+    color: #64786F !important;
+}
+.form input.form-control:hover,.form textarea.form-control:hover,.form select.form-control:hover {
+    border-color: #64786F !important;
+}
+.form input.form-control:focus,.form textarea.form-control:focus,.form select.form-control:focus {
+    border-color: #153430 !important;
+}
+.form__search .search--type {
+    color: #64786F !important;
+}
+.form__search .form__search_type .type--list li {
+    color: #153430 !important;
+}
+.form__search .form__search_type .type--list li:hover {
+    background-color: #EDF6F0 !important;
+}
+.form__search .form__search_type .type--list li .icon {
+    fill: #64786F !important;
+}
+.form__search .form__search_results h5 {
+    color: #153430 !important;
+}
+.form__search .form__search_results .results--list li:hover {
+    background-color: #EDF6F0 !important;
+}
+.form__search .form__search_results .results--list li a {
+    color: #153430 !important;
+}
+.form__search .form__search_results .results--list li a:hover {
+    color: #24674D !important;
+}
+.form__search.focus .icon-search {
+    fill: #153430 !important;
+}
+.form__search.value .icon-search {
+    fill: #153430 !important;
+}
+.form__search input {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.form__search .form__control::-webkit-input-placeholder {
+    color: #64786F !important;
+}
+.form__search .form__control::-moz-placeholder {
+    color: #64786F !important;
+}
+.form__search .form__control:-ms-input-placeholder {
+    color: #64786F !important;
+}
+.form__search .form__control:-moz-placeholder {
+    color: #64786F !important;
+}
+.form__search .form__control:hover::-webkit-input-placeholder {
+    color: #153430 !important;
+}
+.form__search .form__control:hover::-moz-placeholder {
+    color: #153430 !important;
+}
+.form__search .form__control:hover:-ms-input-placeholder {
+    color: #153430 !important;
+}
+.form__search .form__control:hover:-moz-placeholder {
+    color: #153430 !important;
+}
+.checkbox-custom [type="checkbox"]:not(:checked)+label {
+    color: #153430 !important;
+}
+.checkbox-custom [type="checkbox"]:checked+label {
+    color: #153430 !important;
+}
+.checkbox-custom [type="checkbox"]:checked+label:before,.checkbox-custom [type="checkbox"]:not(:checked)+label:before {
+    border: 1px solid #153430 !important;
+}
+.radio-custom [type="radio"]:checked+label,.radio-custom [type="radio"]:not(:checked)+label {
+    color: #153430 !important;
+}
+.radio-custom [type="radio"]:checked+label:before,.radio-custom [type="radio"]:not(:checked)+label:before {
+    border: 1px solid #153430 !important;
+}
+.radio-custom [type="radio"]:checked+label:after,.radio-custom [type="radio"]:not(:checked)+label:after {
+    background-color: #153430 !important;
+}
+.select-items div:hover,.same-as-selected {
+    color: #153430 !important;
+}
+.select--priority .select-selected[data-value="low"]+div+select+.priority-label {
+    background-color: #64786F !important;
+}
+.switch-checkbox input[type="checkbox"]:checked+.switch-checkbox__bullet {
+    background-color: #153430 !important;
+    border-color: #153430 !important;
+}
+.switch-checkbox a {
+    color: #153430 !important;
+}
+.switch-checkbox a:hover {
+    color: #24674D !important;
+}
+.block--attach {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.reg__wrap .navbar__logo {
+    color: #64786F !important;
+}
+.table {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.table thead {
+    background-color: #153430 !important;
+}
+.table thead th:not(:first-child) {
+    border-left: 1px solid #DFE9E3 !important;
+}
+.table tbody tr {
+    background-color: #F5F8F6 !important;
+    border-bottom: 1px solid #B9C9BF !important;
+}
+.table tbody tr:nth-child(even) {
+    background-color: #EDF6F0 !important;
+}
+.table tbody tr:hover {
+    background-color: #EDF6F0 !important;
+}
+.table tbody tr.is-checked {
+    background-color: #DFE9E3 !important;
+}
+.table tbody tr.new td:first-child::before {
+    background-color: #153430 !important;
+    border-top: 1px solid #B9C9BF !important;
+}
+@media screen and (max-width: 899px) {
+    .table tbody tr.new td:first-child::before {
+        background-color: #153430 !important;
+    }
+}
+.table tbody td:not(:first-child) {
+    border-left: 1px solid #91A89A !important;
+}
+.table tbody .dropdown.assignment {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__head .assign__head_icon span {
+    background-color: #153430 !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__head .assign__head_name span {
+    color: #64786F !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__body>li a {
+    color: #153430 !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__body>li a svg {
+    fill: #153430 !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__body>li a:hover {
+    color: #24674D !important;
+}
+.table tbody .dropdown.assignment .dropdown-list li .assign__body>li a:hover svg {
+    fill: #24674D !important;
+}
+.tickets__mobile_head .btn {
+    color: #153430 !important;
+}
+.tickets__mobile_head .btn .icon {
+    fill: #153430 !important;
+}
+.filters__listing .filter-item input[type="checkbox"]:checked+.item--body {
+    border-color: #24674D !important;
+}
+.filters__listing .filter-item .item--body {
+    border: solid 1px #B9C9BF !important;
+    color: #153430 !important;
+}
+.filters__listing .btn.is-selected {
+    border-color: #153430 !important;
+    background-color: #153430 !important;
+}
+.ticket__body_block h3 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--head {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--head .contact>span {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head .contact .dropdown .dropdown-list li {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--head .contact .dropdown .dropdown-list li .title {
+    color: #64786F !important;
+}
+.ticket__body_block .block--head .contact .dropdown .dropdown-list li a {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head .contact .dropdown .dropdown-list li.noclose a:hover {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head time {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head .more span {
+    color: #64786F !important;
+}
+.ticket__body_block .block--head .more .icon-chevron-down {
+    fill: #64786F !important;
+}
+.ticket__body_block .block--head .more a {
+    color: #64786F !important;
+}
+.ticket__body_block .block--head .more a svg {
+    fill: #64786F !important;
+}
+.ticket__body_block .block--head .more a:hover {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head .more a:hover svg {
+    fill: #153430 !important;
+}
+.ticket__body_block .block--head .more label:hover>span {
+    color: #153430 !important;
+}
+.ticket__body_block .block--head .more label:hover>svg {
+    fill: #153430 !important;
+}
+.ticket__body_block .block--head .more .dropdown-list a {
+    color: #153430 !important;
+}
+.ticket__body_block .block--description {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+p.rate {
+    color: #64786F !important;
+}
+.ticket__body_block .block--notes .note .note__head .name {
+    color: #153430 !important;
+}
+.ticket__body_block .block--notes .note .note__head .name time {
+    color: #153430 !important;
+}
+.ticket__body_block .block--notes .note .note__head .actions button:hover svg,.ticket__body_block .block--notes .note .note__head .actions a:hover svg {
+    fill: #153430 !important;
+}
+.ticket__body_block .block--uploads {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--uploads a {
+    color: #153430 !important;
+}
+.ticket__body_block .block--uploads a:hover {
+    color: #24674D !important;
+}
+.ticket__body_block .block--suggested {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--suggested a {
+    color: #153430 !important;
+}
+.ticket__body_block .block--suggested a:hover {
+    color: #24674D !important;
+}
+.ticket__body_block .block--timer {
+    background-color: #153430 !important;
+}
+.ticket__body_block .block--timer.canned-options .canned-header {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.ticket__body_block .block--timer span {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--timer a:hover svg {
+    fill: #C9F6DF !important;
+}
+.ticket__body_block .block--message textarea {
+    background: #F5F8F6 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    border: 1px solid #153430 !important;
+}
+.ticket__body_block .block--message textarea::placeholder {
+    color: #64786F !important;
+}
+.ticket__body_block .block--message textarea:-ms-input-placeholder {
+    color: #64786F !important;
+}
+.ticket__body_block .block--message textarea::-ms-input-placeholder {
+    color: #64786F !important;
+}
+.ticket__body_block .block--message .placeholder {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #64786F !important;
+}
+.ticket__body_block .block--message .placeholder a {
+    color: #153430 !important;
+}
+.ticket__body_block .block--message .placeholder a:hover {
+    color: #24674D !important;
+}
+.ticket__body_block .block--attach-list div {
+    background-color: #EDF6F0 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--attach-list div i:hover svg {
+    fill: #64786F !important;
+}
+.ticket__body_block .block--checkboxs {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom .dropdown-select>span,.ticket__body_block .block--checkboxs .checkbox-custom .dropdown-select li {
+    color: #153430 !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom .dropdown-select svg {
+    fill: #64786F !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom input[type="checkbox"]:checked+label::before {
+    border-color: #153430 !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom input[type="checkbox"]:checked+label svg {
+    fill: #153430 !important;
+}
+.ticket__body_block .block--checkboxs .checkbox-custom.checked .dropdown-select>span,.ticket__body_block .block--checkboxs .checkbox-custom.checked .dropdown-select li {
+    color: #153430 !important;
+}
+.ticket__body_block .block--submit .submit-us {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.ticket__body_block .block--submit .submit-us span {
+    color: #153430 !important;
+}
+.ticket__body_block .block--submit .submit-us .icon-chevron-down {
+    fill: #153430 !important;
+}
+.ticket__replies .ticket__replies_link {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.ticket__replies .ticket__replies_link:hover {
+    color: #24674D !important;
+}
+.ticket__replies .ticket__replies_link:hover .icon-chevron-down {
+    fill: #24674D !important;
+}
+.ticket__replies .ticket__replies_link .icon-chevron-down {
+    fill: #153430 !important;
+}
+.ticket__params .params--bar a {
+    color: #153430 !important;
+}
+.ticket__params .params--bar a:hover {
+    color: #153430 !important;
+}
+.ticket__params .params--bar a svg {
+    fill: #153430 !important;
+}
+.ticket__params .params--bar a:hover svg {
+    fill: #153430 !important;
+}
+.ticket__params .params--bar .dropdown {
+    border-left: 1px solid #DFE9E3 !important;
+}
+.ticket__params .params--bar .dropdown label svg {
+    fill: #153430 !important;
+}
+.ticket__params .params--bar .dropdown:hover svg {
+    fill: #153430 !important;
+}
+.ticket__params .params--block.params [data-value="low"] .icon-label {
+    fill: #64786F !important;
+}
+.ticket__params .params--block .row {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.ticket__params .params--block .row .title {
+    color: #153430 !important;
+}
+.ticket__params .params--block h4 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+@media screen and (max-width: 899px) {
+    .main__content.tickets table tr.selected {
+        background-color: #DFE9E3 !important;
+    }
+}
+.main__content.tickets.actions .tickets__mobile_head [data-action="ticket-mobile-actions"] {
+    background-color: #EDF6F0 !important;
+}
+.right-bar.filter-list .filter-list__section .section--title {
+    background-color: #F5F8F6 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.right-bar.filter-list .filter-list__section .section--title a {
+    color: #153430 !important;
+}
+.right-bar.filter-list .filter-list__section .section--title a:hover {
+    color: #24674D !important;
+}
+.right-bar.filter-list .filter-list__section .filter--search .form-group .search-clear:hover .icon {
+    fill: #153430 !important;
+}
+.right-bar.filter-list .filter-list__section .filter--search .search--list {
+    border: 1px solid #B9C9BF !important;
+}
+.right-bar.filter-list .filter-switchers .form-switcher input[type="checkbox"]:checked+.switch-checkbox__bullet+span {
+    color: #153430 !important;
+}
+.right-bar.ticket-create {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.right-bar.ticket-create .step-item .param>span {
+    color: #64786F !important;
+}
+.right-bar.ticket-create .step-item.step-3 a {
+    color: #153430 !important;
+}
+.right-bar.ticket-create .step-item.step-3 a:hover {
+    color: #24674D !important;
+}
+.param.calendar label {
+    color: #153430 !important;
+}
+.param.calendar .calendar--button button {
+    background-color: #153430 !important;
+}
+.param.calendar .calendar--button button:hover {
+    border: 1px solid #153430 !important;
+}
+.param.calendar .calendar--value {
+    color: #153430 !important;
+}
+.calendar--value .close:hover svg {
+    fill: #153430 !important;
+}
+.param.calendar .calendar--value .close svg {
+    fill: #153430 !important;
+}
+.right-bar.ticket-create .attach .attach-tooltype>span {
+    color: #153430 !important;
+}
+.right-bar.ticket-create .attach .tooltype ul li::before {
+    background-color: #153430 !important;
+}
+.right-bar.ticket-create .cayrgory-list [ripple] .ripple--container span {
+    background-color: rgba(21,52,48,0.1) !important;
+}
+.right-bar.ticket-create .cayrgory-list li {
+    color: #153430 !important;
+}
+.filter-list__action-bar {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.section__heading {
+    color: #153430 !important;
+}
+.main__content.templates .templates__head h2 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.templates .ticket__list li:not(.deleted):nth-child(odd),.main__content.templates .response__list li:not(.deleted):nth-child(odd) {
+    background-color: #F5F8F6 !important;
+}
+.main__content.templates .ticket__list li h3,.main__content.templates .response__list li h3 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.templates .ticket__list li a:hover svg,.main__content.templates .response__list li a:hover svg {
+    fill: #153430 !important;
+}
+.template-create .template-create__body h3 a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.template-create .template-create__body .template--type {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #64786F !important;
+}
+.template-create .template-create__body .template--type a {
+    color: #153430 !important;
+}
+.template-create .template-create__body .template--type a:hover {
+    color: #24674D !important;
+}
+.template-create .template-create__body .form .template--tags label {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.template-create .template-create__body .form .template--tags .tag-list a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+    background-color: #EDF6F0 !important;
+}
+.template-create .template-create__body .form .template--tags .tag-list a:hover {
+    background-color: #DFE9E3 !important;
+}
+.modal.templates .modal__description {
+    background-color: #F5F8F6 !important;
+}
+.main__content.categories .categories__head h2 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.categories .table-wrap tbody a {
+    color: #153430 !important;
+}
+.main__content.categories .table-wrap tbody a:hover {
+    color: #24674D !important;
+}
+.main__content.categories .table-wrap tbody .generate a svg {
+    fill: #153430 !important;
+}
+.main__content.categories .table-wrap tbody .generate a:hover svg {
+    fill: #153430 !important;
+}
+.right-bar.category-create .right-bar__body {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.category-create .category-create__select>span {
+    color: #64786F !important;
+}
+.right-bar.category-create .category-create__select .dropdown-select span {
+    color: #153430 !important;
+}
+.right-bar.category-create .category-create__select .dropdown-select .icon-chevron-down {
+    fill: #153430 !important;
+}
+.right-bar.category-create .category-create__autoassign .switch-checkbox span {
+    color: #64786F !important;
+}
+.right-bar.category-create .category-create__autoassign .switch-checkbox input[type="checkbox"]:checked+.switch-checkbox__bullet+span {
+    color: #153430 !important;
+}
+.main__content.team .team__head h2 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.team .table-wrap tbody a {
+    color: #153430 !important;
+}
+.main__content.team .table-wrap tbody a:hover {
+    color: #24674D !important;
+}
+.main__content.team .table-wrap .buttons p a svg {
+    fill: #153430 !important;
+}
+.main__content.team .table-wrap .buttons p a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.knowledge .selectize-control .item:hover {
+    background-color: #DFE9E3 !important;
+}
+.main__content.knowledge .knowledge__head {
+    border-bottom: 2px solid #DFE9E3 !important;
+}
+.main__content.knowledge .knowledge__head .knowledge__head_tabs li {
+    color: #153430 !important;
+    border-bottom: 2px solid #DFE9E3 !important;
+}
+.main__content.knowledge .knowledge__head .knowledge__head_tabs li:not(.current):hover {
+    background-color: #EDF6F0 !important;
+}
+.main__content.knowledge .knowledge__head .knowledge__head_tabs li.current {
+    border-bottom-color: #24674D !important;
+}
+.main__content.knowledge .knowledge__head .knowledge__head_buttons a {
+    color: #153430 !important;
+}
+.main__content.knowledge .knowledge__head .knowledge__head_buttons a:hover {
+    color: #24674D !important;
+}
+.main__content.knowledge .knowledge__tabs .knowledge__list .item--head ul li a:hover .icon {
+    fill: #153430 !important;
+}
+.main__content.knowledge .knowledge__tabs .knowledge__list .item--list li h5 a {
+    color: #153430 !important;
+}
+.main__content.knowledge .knowledge__tabs .knowledge__list .item--list li h5 span {
+    color: #64786F !important;
+}
+.main__content.knowledge .knowledge__tabs .knowledge__list .all a {
+    color: #153430 !important;
+}
+.main__content.knowledge .knowledge__tabs .knowledge__list .all a:hover {
+    color: #24674D !important;
+}
+.main__content.knowledge.category .category__list .category__list_head span {
+    color: #64786F !important;
+}
+.main__content.knowledge.category .category__list .category__list_head a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.knowledge.category .category__list .category__list_head .icon-down {
+    fill: #153430 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table tr:hover {
+    background-color: #EDF6F0 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table tr:nth-child(odd) {
+    background-color: #F5F8F6 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table tr.pin .actions .icon-pin {
+    fill: #153430 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.title {
+    color: #153430 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.title a {
+    color: #153430 !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.view {
+    color: #64786F !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.status {
+    color: #64786F !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.status .rating .votes {
+    color: #64786F !important;
+}
+.main__content.knowledge.category .category__list .category__list_table table td.actions a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.knowledge.article .block--attach-list div {
+    background-color: #EDF6F0 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.knowledge.article .block--attach-list div i:hover svg {
+    fill: #64786F !important;
+}
+.main__content.knowledge.article .article__body .article__back a {
+    color: #153430 !important;
+}
+.main__content.knowledge.article .article__body .article__back a:hover {
+    color: #24674D !important;
+}
+.main__content.knowledge.article .article__body .article__back a:hover .icon-back {
+    fill: #24674D !important;
+}
+.main__content.knowledge.article .article__body .article__back .icon-back {
+    fill: #153430 !important;
+}
+.main__content.knowledge.article .article__body .article__description blockquote {
+    border-left: 8px solid #153430 !important;
+}
+.main__content.knowledge.article .article__keywords .article__keywords_list span {
+    background-color: #EDF6F0 !important;
+    color: #153430 !important;
+}
+.main__content.knowledge.article .article__related p {
+    color: #153430 !important;
+}
+.main__content.knowledge.article .article__related p a {
+    color: #153430 !important;
+}
+.main__content.knowledge.article .form-group.article__keywords .selectize-input .item {
+    background-color: #EDF6F0 !important;
+    color: #153430 !important;
+}
+.main__content.knowledge.article .form-group.article__keywords .selectize-input .item a:hover {
+    color: #153430 !important;
+}
+.main__content.knowledge .article__detalies .article__detalies_list li .name {
+    color: #64786F !important;
+}
+.main__content.knowledge .article__detalies .article__detalies_list li .descr a {
+    color: #153430 !important;
+}
+.main__content.knowledge .article__detalies .article__detalies_list li .descr a:hover {
+    color: #24674D !important;
+}
+.main__content.knowledge .article__detalies .article__detalies_list li .descr .rate span {
+    color: #64786F !important;
+}
+.main__content.knowledge .article__detalies.edit .article__detalies_action .btn--blue-border {
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+.right-bar.knowledge-category-create .param>span,.knowledge-sub-category-create .param>span,.knowledge-sub-category-edit .param>span,.knowledge-category-edit .param>span {
+    color: #64786F !important;
+}
+.main__content.emails h2 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.emails .emails__head .email--new {
+    color: #153430 !important;
+}
+.main__content.emails .emails__head .email--new:hover {
+    color: #24674D !important;
+}
+.main__content.emails .emails__head_tabs li {
+    color: #153430 !important;
+}
+.main__content.emails .emails__head_tabs li:not(.current):hover {
+    background-color: #EDF6F0 !important;
+}
+.main__content.emails .emails__head_tabs li.current {
+    border-bottom-color: #24674D !important;
+}
+.main__content.emails .email__tabs .email__list .email__list_aside {
+    border-right: 2px solid #DFE9E3 !important;
+}
+.head {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.head time {
+    color: #64786F !important;
+}
+.body a {
+    color: #153430 !important;
+}
+.body a:hover {
+    color: #24674D !important;
+}
+.main__content.emails .email__tabs .email__list .list--item {
+    background-color: #F5F8F6 !important;
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.main__content.emails .email__tabs .email__list .list--item:hover {
+    background-color: #EDF6F0 !important;
+}
+.main__content.emails .email__tabs .email__list .list--item.new {
+    border-left-color: #153430 !important;
+}
+.main__content.emails .email__tabs .email__list .list--item .head time {
+    color: #64786F !important;
+}
+.main__content.emails .email__tabs .email__list .list--item .text {
+    color: #153430 !important;
+}
+.main__content.profile .mfa__head h2 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+#verify-form .form-group label {
+    color: #52655D !important;
+}
+.main__content.profile .profile__info .profile__photo {
+    background-color: #DFE9E3 !important;
+}
+.main__content.profile .profile__info .profile__info_list .info--mail a {
+    color: #153430 !important;
+}
+.main__content.profile .profile__info .profile__info_list .info--mail a:hover {
+    color: #24674D !important;
+}
+.main__content.profile .profile__info .profile__info_list .info-lng .dropdown-select {
+    color: #153430 !important;
+}
+.main__content.profile .profile__info .profile__info_list .info-lng .dropdown-select span {
+    color: #153430 !important;
+}
+.main__content.profile .profile__info .profile__info_list .info-lng .dropdown-select .icon-chevron-down {
+    fill: #153430 !important;
+}
+.main__content.profile .profile__control a.profile-log-out {
+    color: #153430 !important;
+}
+.main__content.profile .profile__control a.profile-log-out svg {
+    fill: #153430 !important;
+}
+.main__content.profile .profile__control a.profile-log-out:hover {
+    color: #24674D !important;
+}
+.main__content.profile .profile__control a.profile-log-out:hover svg {
+    fill: #24674D !important;
+}
+.main__content.reports .reports__checkbox .checkbox-custom label {
+    color: #64786F !important;
+}
+.main__content.reports .reports__checkbox .checkbox-custom input:checked+label {
+    color: #153430 !important;
+}
+.main__content.settings .dropdown-select .label {
+    color: #153430 !important;
+}
+.main__content.settings .dropdown-select svg {
+    fill: #153430 !important;
+}
+.main__content.settings .settings__status .settings__status_list .list--name {
+    color: #153430 !important;
+}
+.main__content.settings .settings__form .form-group.list .input-list li a {
+    color: #153430 !important;
+}
+.main__content.settings .settings__form .form-group.list .input-list li a:hover {
+    color: #24674D !important;
+}
+.main__content.tools .tools__add-mail .mail--examples {
+    color: #153430 !important;
+}
+.main__content.tools .table-wrapper.service-message table .style.none::before {
+    border: 1px solid #B9C9BF !important;
+}
+.main__content.tools .table-wrapper.service-message table .style.info::before {
+    background-color: #245C91 !important;
+}
+.main__content.tools .table-wrapper.service-message table .buttons p a svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.service-message table .buttons p a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.email-templates table .buttons a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.custom-field .buttons p a svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.custom-field .buttons p a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.status table tbody a {
+    color: #153430 !important;
+}
+.main__content.tools .table-wrapper.status table tbody a:hover {
+    color: #24674D !important;
+}
+.main__content.tools .table-wrapper.status .buttons p a svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper.status .buttons p a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.tools .table-wrapper table .unban a {
+    color: #153430 !important;
+}
+.main__content.tools .table-wrapper table .unban a:hover {
+    color: #24674D !important;
+}
+.main__content.tools .tools__between-head .head--tooltip span {
+    color: #64786F !important;
+}
+.right-bar.service-message-create .styles__radio label.none {
+    color: #153430 !important;
+}
+.right-bar.service-message-create .styles__radio label.none .icon-tick {
+    fill: #153430 !important;
+}
+.right-bar.service-message-create .styles__radio label.info {
+    background-color: #245C91 !important;
+}
+.right-bar.service-message-create .param>span {
+    color: #64786F !important;
+}
+.right-bar.tools-email-template-edit .param>span {
+    color: #153430 !important;
+}
+.right-bar.tools-email-template-edit .template--tags label {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.right-bar.tools-email-template-edit .template--tags .tag-list a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+    background-color: #EDF6F0 !important;
+}
+.right-bar.create-custom-field .form-select label {
+    color: #64786F !important;
+}
+.main__content.notifications .notifications__list li:nth-child(odd) {
+    background-color: #F5F8F6 !important;
+}
+.main__content.notifications .notifications__list li.new {
+    border-left: 2px solid #153430 !important;
+}
+.main__content.notifications .notifications__list li h5 a {
+    color: #153430 !important;
+}
+.main__content.notifications .notifications__list li time {
+    color: #153430 !important;
+}
+.main-menu {
+    background-color: #153430 !important;
+}
+.navbar__list li .submenu__list .submenu__listitem.current::before {
+    background: #153430 !important;
+}
+@media screen and (min-width: 900px) {
+    .main-menu.is-toggled .listitem__menu {
+        background-color: #153430 !important;
+    }
+}
+.header {
+    border-bottom: 1px solid #91A89A !important;
+}
+.header .header__left form:hover .btn svg {
+    fill: #64786F !important;
+}
+.header .header__left .search-clear:hover .icon {
+    fill: #153430 !important;
+}
+.header .icon {
+    fill: #153430 !important;
+}
+.header .icon:hover {
+    fill: #153430 !important;
+}
+.header button:hover .icon {
+    fill: #153430 !important;
+}
+.header .profile__item .btn:hover svg {
+    fill: #153430 !important;
+}
+.header .profile__item.profile__item--notification .notification-list ul {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.header .profile__item.profile__item--notification .notification-list ul li a time {
+    color: #64786F !important;
+}
+.header .profile__item.profile__item--notification .notification-list ul li a span {
+    color: #153430 !important;
+}
+.header .profile__item.profile__item--notification .notification-list ul li .close:hover .icon-close {
+    fill: #153430 !important;
+}
+.header .profile__item.profile__item--notification .notification-list ul li:hover {
+    background-color: #EDF6F0 !important;
+}
+.header .profile__item.profile__item--notification .notification-list .notification--all {
+    border-top: 1px solid #DFE9E3 !important;
+}
+.header .profile__item.profile__item--notification .notification-list .notification--all a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.header .profile__item.profile__item--notification .notification-list .notification--all a:hover {
+    color: #24674D !important;
+}
+.header .profile__item.profile__item--notification.active {
+    background-color: #EDF6F0 !important;
+}
+.header .profile__item.profile__item--notification.active .icon-notificaton {
+    fill: #153430 !important;
+}
+.header .profile__user {
+    color: #64786F !important;
+}
+.header .profile__user.active {
+    background-color: #153430 !important;
+}
+.header .profile__user .profile__menu .profile--logout {
+    border-top: 1px solid #DFE9E3 !important;
+    background-color: #214740 !important;
+}
+.header .profile__user .profile__menu .profile--logout a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.header .profile__user .profile__menu .profile--logout a:hover {
+    background-color: #153430 !important;
+}
+.header .user__ava {
+    background-color: #153430 !important;
+}
+.listitem__icon a.mobile_ava {
+    color: #153430 !important;
+    background-color: #56736A !important;
+}
+.header .user__name p span {
+    color: #153430 !important;
+}
+.header .header__mobile .header__menu .icon-menu-mobile {
+    fill: #C9F6DF !important;
+}
+.header .header__mobile .header__menu .icon-close-mobile {
+    fill: #C9F6DF !important;
+}
+.header .header__mobile .header__mobile_actions [data-action="create-ticket"] svg {
+    fill: #C9F6DF !important;
+}
+.header .header__mobile .header__mobile_actions [data-action="toggle-search"] .icon-search {
+    fill: #C9F6DF !important;
+}
+@media screen and (max-width: 899px) {
+    .header .header__mobile {
+        background-color: #153430 !important;
+    }
+}
+.header__right {
+    border-left: 1px solid #DFE9E3 !important;
+}
+.show-search .header__mobile_actions [data-action="toggle-search"] {
+    background-color: #214740 !important;
+}
+.pagination a {
+    color: #153430 !important;
+}
+.pagination a:hover {
+    background-color: #EDF6F0 !important;
+}
+.pagination__item.is-current .pagination__link {
+    background-color: #DFE9E3 !important;
+}
+.pagination__stroke {
+    color: #153430 !important;
+}
+.pagination__link {
+    color: #153430 !important;
+}
+.main__content.search .search__stat {
+    color: #153430 !important;
+}
+.main__content.search .article__list li {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.main__content.search .article__list li .article__list_title .icon {
+    fill: #153430 !important;
+}
+.main__content.search .article__list li .article__list_title a {
+    color: #153430 !important;
+}
+.main__content.search .article__list li .article__list_title a:hover {
+    color: #24674D !important;
+}
+.main__content.search .article__list li .article__list_info .category {
+    color: #64786F !important;
+}
+.main__content.search .article__list li .article__list_info .rate span {
+    color: #64786F !important;
+}
+.main__content.search .article__list li .article__list_info .rate b {
+    color: #64786F !important;
+}
+.main__content.search .article__list li .article__list_info .views {
+    color: #64786F !important;
+}
+.main__content.search .templates__list li:not(.deleted):nth-child(odd) {
+    background-color: #F5F8F6 !important;
+}
+.main__content.search .templates__list li h3 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content.search .templates__list li a:hover svg {
+    fill: #153430 !important;
+}
+.main__content.search .table.team td.buttons a:hover svg {
+    fill: #153430 !important;
+}
+.right-bar.advanced-search .right-bar__body .search__section .search__section_title {
+    background-color: #F5F8F6 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.wrapper {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+    background-color: #EDF6F0 !important;
+}
+.banner {
+    border: 1px solid #B9C9BF !important;
+}
+@media screen and (max-width: 899px) {
+    .banner {
+        background-color: #153430 !important;
+    }
+}
+.topmenu__nav {
+    border-left: 1px solid #DFE9E3 !important;
+    border-right: 1px solid #DFE9E3 !important;
+}
+.toplist__icon .icon {
+    fill: #64786F !important;
+}
+.toplist__icon:hover {
+    background-color: #EDF6F0 !important;
+}
+.toplist__icon:hover .icon {
+    fill: #153430 !important;
+}
+.topmenu__dropdown-list li {
+    color: #153430 !important;
+}
+.topmenu__dropdown-list li:hover {
+    background-color: #EDF6F0 !important;
+}
+.right-bar .right-bar__body h3 a {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.right-bar .right-bar__body .checkbox-custom label {
+    color: #153430 !important;
+}
+.right-bar .right-bar__body .checkbox-custom input:checked+label {
+    color: #153430 !important;
+}
+.step-bar {
+    border-top: 2px solid #DFE9E3 !important;
+}
+.step-bar li {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.step-bar li::before {
+    background-color: #64786F !important;
+    border: 4px solid #DFE9E3 !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+@media screen and (max-width: 899px) {
+    .step-bar {
+        background-color: #F5F8F6 !important;
+    }
+}
+.step-slider .step-item h4 {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.step-slider .step-item h4 span {
+    color: #64786F !important;
+}
+[data-step="1"] .step-bar li:nth-child(1)::before {
+    border-color: #24674D !important;
+    background-color: #24674D !important;
+}
+[data-step="2"] .step-bar li:nth-child(2)::before {
+    border-color: #24674D !important;
+    background-color: #24674D !important;
+}
+[data-step="3"] .step-bar li:nth-child(3)::before {
+    border-color: #24674D !important;
+    background-color: #24674D !important;
+}
+[data-step="4"] .step-bar li:nth-child(4)::before {
+    border-color: #24674D !important;
+    background-color: #24674D !important;
+}
+.notification {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.notification.blue {
+    background-color: #EAF5FC !important;
+}
+.notification.blue::before {
+    background-color: #245C91 !important;
+}
+.notification-flash {
+    box-shadow: 0 4px 8px 0 rgba(21,52,48,0.1) !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.notification-flash.blue::before {
+    background-color: #245C91 !important;
+}
+.notification-flash .notification--text {
+    color: #153430 !important;
+}
+.tooltype .icon-info {
+    fill: #153430 !important;
+}
+.tooltype:hover .icon-info {
+    fill: #153430 !important;
+}
+.tooltype .tooltype__content {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.tooltype .tooltype__content a {
+    color: #153430 !important;
+}
+.tooltype .tooltype__content a:hover {
+    color: #24674D !important;
+}
+.datepicker {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.datepicker .datepicker--cells .datepicker--cell:hover:not(.-selected-) {
+    background-color: #153430 !important;
+}
+.datepicker .datepicker--days-names {
+    border-bottom: 1px solid #DFE9E3 !important;
+}
+.datepicker .datepicker--days-names .datepicker--day-name {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+.notification-bar {
+    background-color: #153430 !important;
+}
+.notification-bar .close:hover svg {
+    fill: #DFE9E3 !important;
+}
+.notification-bar.blue {
+    background-color: #245C91 !important;
+}
+.notification-bar.white {
+    border-top: solid 1px #B9C9BF !important;
+    border-bottom: solid 1px #B9C9BF !important;
+}
+.notification-bar.white .btn {
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+.divider {
+    background-color: #DFE9E3 !important;
+}
+.browser-default a {
+    color: #153430 !important;
+}
+#submit-as-div .label {
+    background-color: #153430 !important;
+}
+#submit-as-div .label span {
+    border: 1px solid #153430 !important;
+    background-color: #EDF6F0 !important;
+    color: #153430 !important;
+}
+.header .profile__user.active .user__ava {
+    color: #153430 !important;
+}
+.header .profile__user .profile__menu .profile--view .btn-border {
+    border: 1px solid #153430 !important;
+    background-color: #153430 !important;
+}
+.header .profile__user .profile__menu .profile--view .btn-border:hover {
+    color: #153430 !important;
+}
+#ul_category li:hover {
+    background-color: #153430 !important;
+}
+.param.calendar .calendar--button button:hover .icon-calendar {
+    fill: #153430 !important;
+}
+.radio-custom [type="radio"]:checked+label {
+    color: #153430 !important;
+}
+.note__link > a {
+    color: #64786F !important;
+}
+.custom-field-title {
+    color: #64786F !important;
+}
+.is-offline {
+    fill: #B9C9BF !important;
+}
+.icon-in-circle {
+    background-color: #EDF6F0 !important;
+}
+.icon-in-circle .icon {
+    fill: #64786F !important;
+}
+.navlink {
+    color: #52655D !important;
+}
+.navlink:hover {
+    background-color: #EDF6F0 !important;
+}
+.navlink .navlink__title {
+    color: #153430 !important;
+}
+.navlink:hover>.icon-in-circle {
+    background-color: #64786F !important;
+}
+#verify-another-way li {
+    border-top: solid 1px #B9C9BF !important;
+}
+#verify-another-way li:last-child {
+    border-bottom: solid 1px #B9C9BF !important;
+}
+.btn-link {
+    color: #153430 !important;
+}
+.dropzone {
+    border: 1px solid #B9C9BF !important;
+}
+.attachment-row svg:hover {
+    fill: #153430 !important;
+}
+.dropzone > .file-row:nth-child(even) {
+    background: #F5F8F6 !important;
+}
+
+/* Existing custom theme, including previous fixes. */
+/* Preserve the existing always-mobile header behaviour. */
+header.header .header__left,
+header.header .header__right {
+    display: none !important;
+}
+header.header .header__mobile {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+header.header {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+header.header .header__menu,
+header.header .navbar__logo,
+header.header .header__mobile_actions {
+    display: flex !important;
+    visibility: visible !important;
+    align-items: center !important;
+}
+
+/* Typography and workspace */
+body, .wrapper {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    color: #153430 !important;
+}
+button, input, textarea, select,
+.selectize-control, .selectize-input, .selectize-dropdown {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+}
+.main__content { background-color: #F5F8F6 !important; }
+.listitem__caption {
+    font-weight: 600 !important;
+    font-size: large;
+    color: #153430 !important;
+}
+a, .link { color: #153430 !important; }
+
+/* Deep green navigation; keep light dropdown panels legible. */
+.header, .main-menu {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+}
+.header .header__menu,
+.header .header__mobile_actions,
+.header .navbar__logo,
+.header .user__name p span {
+    color: #FFFFFF !important;
+}
+.header .header__menu > a,
+.header .header__mobile_actions > a,
+.header .header__menu > button,
+.header .header__mobile_actions > button,
+.main-menu a {
+    color: #59DB7C !important;
+}
+.header .header__menu > .icon,
+.header .header__menu > a > .icon,
+.header .header__menu > button > .icon,
+.header .header__mobile_actions > .icon,
+.header .header__mobile_actions > a > .icon,
+.header .header__mobile_actions > button > .icon {
+    fill: #59DB7C !important;
+}
+.main-menu a:hover { color: #FFFFFF !important; }
+.header .header__menu > a:hover > .icon,
+.header .header__mobile_actions > a:hover > .icon,
+.header .header__mobile_actions > button:hover > .icon {
+    fill: #FFFFFF !important;
+}
+.header .profile__item.profile__item--mail { display: none; }
+.header .user__ava {
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+}
+.header .navbar__logo { min-width: 0; }
+.header .navbar__logo img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Primary buttons */
+.btn-full, .btn--blue-border {
+    border-radius: 10px !important;
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+    font-weight: 600 !important;
+    font-size: 16px;
+    border: 1px solid #153430 !important;
+}
+.btn-full:hover, .btn--blue-border:hover {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+    opacity: 1;
+}
+.btn-transparent {
+    border: 1px solid #72877E !important;
+    border-radius: 10px !important;
+}
+.btn-transparent:hover {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+.filters__listing .btn { border-radius: 10px !important; }
+.filters__listing .btn.is-selected {
+    border-color: #153430 !important;
+    box-shadow: 0 2px 8px rgba(21, 52, 48, .12);
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+}
+
+/* Forms, search and selectize dropdowns */
+.form input.form-control, .form textarea.form-control {
+    border: 1px solid #72877E !important;
+    border-radius: 10px !important;
+    color: #153430 !important;
+    background: #FFFFFF !important;
+}
+.selectize-control .selectize-input {
+    border-radius: 10px !important;
+    border: 1px solid #72877E !important;
+    background-color: #FFFFFF !important;
+}
+.selectize-dropdown, .selectize-input, .selectize-input input {
+    color: #153430 !important;
+}
+.selectize-control .selectize-dropdown .option.active {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+}
+.block--timer.canned-options .selectize-dropdown-content {
+    max-height: 400px !important;
+}
+.param.calendar .calendar--button button {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+.checkbox-custom [type='checkbox']:not(:checked)+label,
+.checkbox-custom [type='checkbox']:checked+label,
+.radio-custom [type='radio']:checked+label,
+.radio-custom [type='radio']:not(:checked)+label {
+    color: #153430 !important;
+}
+.checkbox-custom [type='checkbox']:checked+label:before,
+.checkbox-custom [type='checkbox']:not(:checked)+label:before {
+    border: 1px solid #153430 !important;
+    border-radius: 4px !important;
+}
+.pagination__amount { color: #153430 !important; }
+
+/* Visible keyboard focus; double ring works on light and dark surfaces. */
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible,
+.checkbox-custom input:focus-visible + label,
+.radio-custom input:focus-visible + label,
+.selectize-control .selectize-input.focus {
+    outline: 2px solid #FFFFFF !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #153430 !important;
+}
+.header a:focus-visible, .header button:focus-visible,
+.main-menu a:focus-visible {
+    outline-color: #59DB7C !important;
+}
+
+/* Ticket tables */
+.table thead {
+    background-color: #153430 !important;
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 600 !important;
+    text-transform: none;
+}
+table thead th {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-weight: 600 !important;
+}
+.table thead th, .table thead th a {
+    color: #FFFFFF !important;
+}
+.table thead th:not(:first-child) {
+    border-left: 1px solid #56736A !important;
+}
+.table tbody td:not(:first-child) {
+    border-left: 1px solid #A5B8AD !important;
+}
+.table tbody tr {
+    background-color: #FFFFFF !important;
+    color: #153430 !important;
+    border-bottom: 1px solid #A5B8AD !important;
+}
+.table tbody tr:nth-child(even) { background-color: #EDF6F0 !important; }
+.table tbody td { color: #153430 !important; }
+.table tbody tr:hover { background-color: #C9F6DF !important; }
+
+/* Preserve ticket column sizing from the supplied stylesheet. */
+.main__content.tickets .table th:nth-child(2),
+.main__content.tickets .table td:nth-child(2) {
+    border: 1px solid #A5B8AD !important;
+    max-width: 105px;
+}
+@media screen and (max-width: 899px) {
+    .main__content.tickets table th:nth-child(3),
+    .main__content.tickets table td:nth-child(3) { max-width: 85px; }
+}
+
+/* Explicit surfaces: HESK may style individual cells rather than rows. */
+body .header,
+body header.header,
+body .header .header__mobile,
+body .main-menu {
+    background: #153430 !important;
+    color: #FFFFFF !important;
+}
+body .main-menu a,
+body .main-menu a .icon {
+    color: #C9F6DF !important;
+    fill: #C9F6DF !important;
+}
+body .main-menu a:hover,
+body .main-menu a.active,
+body .main-menu a.is-active,
+body .main-menu a[aria-current="page"] {
+    color: #59DB7C !important;
+    background-color: #214740 !important;
+}
+body .main-menu a:hover .icon,
+body .main-menu a.active .icon,
+body .main-menu a.is-active .icon {
+    fill: #59DB7C !important;
+}
+body .main__content { background: #F5F8F6 !important; }
+body .table thead,
+body .table thead tr,
+body .table thead th,
+body .table thead td {
+    background: #153430 !important;
+    color: #FFFFFF !important;
+}
+body .table thead th a,
+body .table thead th span,
+body .table thead th label,
+body .table thead th button {
+    color: #FFFFFF !important;
+}
+body .table thead th .icon { fill: #FFFFFF !important; }
+body .table tbody tr > td { background-color: #FFFFFF !important; }
+body .table tbody tr:nth-child(even) > td { background-color: #EDF6F0 !important; }
+body .table tbody tr:hover > td { background-color: #C9F6DF !important; }
+body .btn-full,
+body .btn--blue-border,
+body .filters__listing .btn.is-selected {
+    background: #59DB7C !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+body .btn-full:hover,
+body .btn--blue-border:hover {
+    background: #C9F6DF !important;
+    color: #153430 !important;
+}
+/* Keep existing header controls visible on the dark surface. */
+body .header .user__name,
+body .header .user__name p,
+body .header .user__name p span { color: #FFFFFF !important; }
+body .header .user__ava { background: #59DB7C !important; color: #153430 !important; }
+
+/* Hide duplicate mobile menu on desktop; preserve mobile navigation. */
+@media screen and (min-width: 900px) {
+    header.header .header__menu {
+        display: none !important;
+    }
+}
+
+/* v5: lighter, more consistent interface typography. */
+body .main-menu a,
+body .main-menu a span:not(.icon),
+body .main-menu a p {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+body .main-menu .navbar__logo,
+body .main-menu .navbar__logo a {
+    font-size: 18px !important;
+    font-weight: 500 !important;
+}
+body .table thead th,
+body .table thead th a,
+body .table thead th span {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+body .table tbody td,
+body .table tbody td a,
+body .table tbody td span:not(.icon) {
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    font-size: 14px !important;
+    /* Preserve HESK's existing unread-ticket font-weight rules. */
+}
+body .btn-full, body .btn--blue-border {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+body .filters__listing .btn {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+body .form input.form-control,
+body .form textarea.form-control,
+body .selectize-input,
+body .selectize-input input,
+body .selectize-dropdown {
+    font-size: 14px !important;
+}
+body .listitem__caption {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+}
+/* Replace the duplicate header title visually, without removing its
+   original link or accessible text. The sidebar title stays untouched.
+   Official SVG has generous clear space, so size the artwork
+   within the existing header rather than stretching the image. */
+body header.header .navbar__logo:not(img) {
+    background-image: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Horizontal_Deep_Green_RGB.svg') !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 340px auto !important;
+    width: 310px !important;
+    max-width: 100% !important;
+    height: 44px !important;
+    flex: 0 1 310px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-indent: -9999px;
+    font-size: 0 !important;
+    color: transparent !important;
+}
+body header.header .navbar__logo:not(img) a,
+body header.header .navbar__logo:not(img) span,
+body header.header .navbar__logo:not(img) p {
+    font-size: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px;
+}
+body header.header .navbar__logo:not(img) img {
+    opacity: 0 !important;
+}
+/* Fallback for markup where the logo class is on the image itself. */
+body header.header img.navbar__logo {
+    content: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Horizontal_Deep_Green_RGB.svg') !important;
+    width: 310px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+}
+@media screen and (max-width: 899px) {
+    body header.header .navbar__logo:not(img) {
+        background-image: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Stacked_Deep_Green_RGB.svg') !important;
+        background-size: 130px auto !important;
+        width: 130px !important;
+        flex: 0 1 130px;
+    }
+    body header.header img.navbar__logo {
+        content: url('https://warrenscox.github.io/fi-hesk/Fi_Logo_Stacked_Deep_Green_RGB.svg') !important;
+        width: 130px !important;
+    }
+}
+
+/* v7: Selectize uses a tiny internal input for keyboard search.
+   Keep the focus indicator on the visible control, not that input. */
+body .selectize-control .selectize-input input,
+body .selectize-control .selectize-input input:focus,
+body .selectize-control .selectize-input input:focus-visible {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+body .selectize-control .selectize-input.focus,
+body .selectize-control .selectize-input:focus-within {
+    outline: 2px solid #153430 !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+}
+
+
+/* v8: Additional admin components identified in HESK 3.4.6 HTML.
+   Keep semantic warnings and ticket states distinct. */
+body .main-menu .navbar,
+body .main-menu .navbar__header,
+body .main-menu .navbar__menu-wrap,
+body .main-menu .submenu__list {
+    background-color: #153430 !important;
+}
+body .main-menu .navbar__toggler .icon,
+body .main-menu .listitem__icon .icon {
+    fill: #C9F6DF !important;
+    color: #C9F6DF !important;
+}
+body .main-menu .navbar__list > .listitem.current,
+body .main-menu .navbar__list > .listitem:hover,
+body .main-menu .submenu__listitem:hover,
+body .main-menu .submenu__listitem.current {
+    background-color: #214740 !important;
+}
+body .main-menu .listitem.current > .listitem__menu > a,
+body .main-menu .listitem.current > .listitem__icon .icon {
+    color: #59DB7C !important;
+    fill: #59DB7C !important;
+}
+body .main-menu .separator { border-color: #56736A !important; }
+body .main-menu .listitem__caption {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+body .main-menu .listitem.current .listitem__caption { font-weight: 600 !important; }
+
+/* Secondary buttons and ordinary content links */
+body .btn.btn-border {
+    background-color: #FFFFFF !important;
+    border-color: #153430 !important;
+    color: #153430 !important;
+    border-radius: 10px !important;
+}
+body .btn.btn-border:hover {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+}
+body .main__content .plain_link,
+body .main__content .link {
+    color: #153430 !important;
+    text-decoration-color: #56736A !important;
+}
+body .main__content .plain_link:hover,
+body .main__content .link:hover { text-decoration-color: #153430 !important; }
+body .main__content .btn-empty .icon { fill: #153430 !important; }
+
+/* Unread ticket accent, not status or urgency. */
+body .ticket-list tbody tr.new > td:first-child {
+    border-left: 4px solid #59DB7C !important;
+}
+/* HESK may paint the unread marker using a pseudo-element. */
+body .ticket-list tbody tr.new > td:first-child::before,
+body .ticket-list tbody tr.new > td:first-child::after {
+    border-color: #59DB7C !important;
+}
+body .ticket-list .dropdown.priority[data-value="low"] .label,
+body .main__content .priority3 { color: #153430 !important; }
+body .ticket-list .dropdown.priority[data-value="low"] .label::before {
+    background-color: #56736A !important;
+    border-color: #56736A !important;
+}
+
+/* Dropdown, search and date controls. Keep the v7 internal input fix. */
+body .selectize-control .selectize-dropdown {
+    background-color: #FFFFFF !important;
+    border-color: #72877E !important;
+    color: #153430 !important;
+}
+body .selectize-control .selectize-dropdown .option,
+body .selectize-control .selectize-input .item { color: #153430 !important; }
+body .selectize-control .selectize-dropdown .option.active,
+body .selectize-control .selectize-dropdown .option.selected {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+}
+body .selectize-control.single .selectize-input::after {
+    border-top-color: #153430 !important;
+    border-left-color: transparent !important;
+    border-right-color: transparent !important;
+    border-bottom-color: transparent !important;
+}
+body .selectize-control.single .selectize-input.dropdown-active::after {
+    border-top-color: transparent !important;
+    border-bottom-color: #153430 !important;
+}
+body .param.calendar .calendar--button .icon { fill: #FFFFFF !important; }
+body .param.calendar .calendar--value { color: #153430 !important; }
+body .datepicker { accent-color: #153430; }
+
+/* Custom and native selection controls. Preserve native check glyphs. */
+body .checkbox-custom input:checked + label::before {
+    background-color: #153430 !important;
+    border-color: #153430 !important;
+}
+body .checkbox-custom input:checked + label::after {
+    border-color: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+body .radio-custom input + label::before { border-color: #56736A !important; }
+body .radio-custom input:checked + label::before { border-color: #153430 !important; }
+body .radio-custom input:checked + label::after { background-color: #153430 !important; }
+body input[type="checkbox"], body input[type="radio"] { accent-color: #153430; }
+/* Header checkbox must be distinct on the dark table surface. */
+body .table thead .checkbox-custom input + label::before {
+    border-color: #C9F6DF !important;
+}
+body .table thead .checkbox-custom input:checked + label::before {
+    background-color: #59DB7C !important;
+    border-color: #59DB7C !important;
+}
+body .table thead .checkbox-custom input:checked + label::after {
+    border-color: #153430 !important;
+    color: #153430 !important;
+}
+
+/* Pagination, profile and modal surfaces. */
+body .pagination a { color: #153430 !important; border-color: #72877E !important; }
+body .pagination a:hover { background-color: #C9F6DF !important; }
+body .pagination a.active,
+body .pagination a.current,
+body .pagination a[aria-current="page"] {
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+    border-color: #153430 !important;
+}
+body .header .profile__menu,
+body .modal .modal__body {
+    background-color: #FFFFFF !important;
+    color: #153430 !important;
+}
+body .header .profile__menu a,
+body .modal .modal__body h3,
+body .modal .modal__description { color: #153430 !important; }
+body .header .profile__menu .icon,
+body .modal .modal__close .icon { fill: #153430 !important; }
+body .main__content .search-name { color: #153430 !important; }
+body .main__content h2 { font-weight: 600 !important; }
+/* Do not override due-soon / overdue, custom ticket status or high priority colours. */
+body .filters__listing .btn.is-due-soon { color: #6B5200 !important; background-color: #FFF4CF !important; border-color: #9A7C29 !important; }
+body .filters__listing .btn.is-overdue { color: #782D2A !important; background-color: #FBE4E1 !important; border-color: #A4514C !important; }
+
+
+/* v9: targeted fixes for source-specific states and image-based colours. */
+body .ticket-list tbody tr.new > td:first-child { border-left: 0 !important; }
+body .ticket-list tbody tr.new td:first-child::before {
+    background-color: #59DB7C !important;
+    border-top-color: #B9C9BF !important;
+}
+body .ticket-list tbody tr.new.bg-critical td:first-child::before {
+    background-color: #E64342 !important;
+}
+body .table tbody tr.is-checked > td { background-color: #C9F6DF !important; }
+body .main-menu .navbar__list li .submenu__list .submenu__listitem.current::before {
+    background-color: #59DB7C !important;
+}
+body .main-menu .listitem__icon a.mobile_ava { color: #153430 !important; background-color: #59DB7C !important; }
+body .pagination__item.is-current .pagination__link { background-color: #59DB7C !important; color: #153430 !important; }
+/* The source embeds a blue SVG checkmark; replace the actual artwork. */
+body .checkbox-custom [type='checkbox']:checked + label::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-6' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-color: transparent !important;
+}
+body .table thead .checkbox-custom [type='checkbox']:checked + label::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-6' fill='none' stroke='%23153430' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+body .checkbox-custom [type='checkbox']:disabled + label::before,
+body .radio-custom [type='radio']:disabled + label::before {
+    background-color: #EEEEEE !important; border-color: #CCCCCC !important;
+}
+body .checkbox-custom [type='checkbox']:disabled:checked + label::after {
+    opacity: .5 !important; filter: brightness(.35);
+}
+body .radio-custom [type='radio']:disabled:checked + label::after { background-color: #AAAAAA !important; }
+/* Actual Selectize arrow is a background SVG, not a triangle. */
+body .selectize-control .selectize-input::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23153430' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    opacity: .85 !important;
+}
+body .selectize-control.isError .selectize-input,
+body .form.invalid .form-control.isError,
+body .form-group.error input,
+body .invalid .form-control { border-color: #E64342 !important; }
+/* Keep status meanings. FI-inspired darker text tones for contrast. */
+body .replied { color: #245C91 !important; }
+body .bg-replied { background-color: #245C91 !important; }
+body .open { color: #A52B36 !important; }
+body .waitingreply { color: #8A4D13 !important; }
+body .resolved { color: #24674D !important; }
+body .inprogress { color: #5B468D !important; }
+body .onhold { color: #923C64 !important; }
+/* Calendar: source has separate late red overrides on the selected day. */
+body .datepicker .datepicker--cells .datepicker--cell.-current- { color: #24674D !important; font-weight: 600; }
+body .datepicker .datepicker--cells .datepicker--cell.-selected-,
+body .datepicker .datepicker--cells .datepicker--cell.-selected-.-current- { background-color: #153430 !important; color: #FFFFFF !important; }
+body .datepicker .datepicker--cells .datepicker--cell:hover:not(.-selected-):not(.-disabled-) { background-color: #C9F6DF !important; color: #153430 !important; }
+body .datepicker .datepicker--cells .datepicker--cell.-disabled- { color: #AEAEAE !important; }
+/* Secondary menus: original white hover text works on deep green. */
+body .dropdown .dropdown-list > li:hover,
+body .dropdown-select .dropdown-list > li:hover { background-color: #153430 !important; color: #FFFFFF !important; }
+body .dropdown .dropdown-list > li:hover a,
+body .dropdown-select .dropdown-list > li:hover a { color: #FFFFFF !important; }
+body .btn-full:disabled, body .btn-full.disabled,
+body .btn--blue-border:disabled, body .btn--blue-border.disabled { background: #E8EEEA !important; border-color: #B9C9BF !important; color: #64786F !important; }
+/* Preserve warning filter states and distinguish selected filters. */
+body .filters__listing .btn.is-due-soon:hover,
+body .filters__listing .btn.is-due-soon.is-selected { background: #79591B !important; color: #FFFFFF !important; }
+body .filters__listing .btn.is-overdue:hover,
+body .filters__listing .btn.is-overdue.is-selected { background: #782D2A !important; color: #FFFFFF !important; }
+
+/* v10: ticket reply controls, contrast and brighter checkboxes. */
+/* Use the pale brand green for the timer and canned response panels. */
+body .ticket__body_block .block--timer {
+    background-color: #C9F6DF !important;
+    color: #153430 !important;
+    border-radius: 8px;
+}
+body .ticket__body_block .block--timer.canned-options {
+    color: #153430 !important;
+}
+body .ticket__body_block .block--timer.canned-options .canned-header {
+    color: #153430 !important;
+    border-bottom-color: #72877E !important;
+}
+body .ticket__body_block .block--timer span,
+body .ticket__body_block .block--timer label,
+body .ticket__body_block .block--timer .radio-custom [type='radio']:checked + label,
+body .ticket__body_block .block--timer .radio-custom [type='radio']:not(:checked) + label {
+    color: #153430 !important;
+}
+body .ticket__body_block .block--timer a svg {
+    fill: #153430 !important;
+    color: #153430 !important;
+}
+body .ticket__body_block .block--timer a:hover svg {
+    fill: #24674D !important;
+    color: #24674D !important;
+}
+/* Preserve the original split-button layout and restore its SVG arrow. */
+body #submit-as-div .label { background-color: #153430 !important; }
+body #submit-as-div .label .icon-chevron-down {
+    fill: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+body #submit-as-div .label .icon-chevron-down use {
+    fill: #FFFFFF !important;
+}
+/* Highlight-green selected checkboxes with a contrasting deep-green tick. */
+body .checkbox-custom [type='checkbox']:checked:not(:disabled) + label::before {
+    background-color: #59DB7C !important;
+    border-color: #153430 !important;
+}
+body .checkbox-custom [type='checkbox']:checked:not(:disabled) + label::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-6' fill='none' stroke='%23153430' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-color: transparent !important;
+}
+body .table thead .checkbox-custom [type='checkbox']:checked:not(:disabled) + label::before {
+    background-color: #59DB7C !important;
+    border-color: #59DB7C !important;
+}
+body input[type='checkbox'] { accent-color: #59DB7C; }
+/* Keep required-field error boundaries visible. */
+body .invalid .checkbox-custom [type='checkbox']:not(:checked):required + label::before,
+body .invalid .radio-custom [type='radio']:not(:checked):required + label::before {
+    border-color: #E64342 !important;
+}
+
+
+/* v11: brighter brand header and quieter, inset submenu selection. */
+body header.header,
+body header.header .header__mobile {
+    background: #59DB7C !important;
+    color: #153430 !important;
+    border-bottom-color: #59DB7C !important;
+}
+body header.header .header__menu,
+body header.header .header__mobile_actions > a,
+body header.header .header__mobile_actions > button {
+    color: #153430 !important;
+}
+body header.header .header__mobile .header__menu .icon,
+body header.header .header__mobile .header__mobile_actions .icon,
+body header.header .header__mobile .header__menu .icon:hover,
+body header.header .header__mobile .header__mobile_actions .icon:hover {
+    fill: #153430 !important;
+    color: #153430 !important;
+}
+body header.header .header__mobile .header__mobile_actions > a:hover,
+body header.header .header__mobile .header__mobile_actions > button:hover,
+body header.header .header__mobile .header__menu:hover,
+body.show-search header.header .header__mobile_actions [data-action="toggle-search"],
+body .show-search header.header .header__mobile_actions [data-action="toggle-search"] {
+    background-color: #C9F6DF !important;
+    border-radius: 8px;
+}
+/* Dark sidebar retained; open groups no longer get a full dark block. */
+body .main-menu .navbar__list > .listitem.submenu.current,
+body .main-menu .navbar__list > .listitem.submenu.is-active,
+body .main-menu .navbar__list > .listitem.submenu.submenu-is-opened {
+    background-color: transparent !important;
+}
+body .main-menu .navbar__list > .listitem.submenu.current > .listitem__menu > .listitem__caption,
+body .main-menu .navbar__list > .listitem.submenu.is-active > .listitem__menu > .listitem__caption,
+body .main-menu .navbar__list > .listitem.submenu.submenu-is-opened > .listitem__menu > .listitem__caption {
+    color: #59DB7C !important;
+    background-color: transparent !important;
+}
+/* HESK's pseudo-element draws both the oversized block and selected dot. */
+body .main-menu .navbar__list li .submenu__list .submenu__listitem::before,
+body .main-menu .navbar__list li .submenu__list .submenu__listitem.current::before {
+    content: none !important;
+    display: none !important;
+}
+body .main-menu .navbar__list li .submenu__list .submenu__listitem,
+body .main-menu .navbar__list li .submenu__list .submenu__listitem:hover,
+body .main-menu .navbar__list li .submenu__list .submenu__listitem.current {
+    background-color: transparent !important;
+    border: 0 !important;
+    height: 42px;
+}
+body .main-menu .navbar__list .submenu__list .submenu__listitem > a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 156px;
+    min-height: 36px;
+    padding: 6px 10px;
+    margin-left: -10px;
+    border-radius: 7px;
+    color: #C9F6DF !important;
+    background-color: transparent !important;
+    box-sizing: border-box;
+}
+body .main-menu .navbar__list .submenu__list .submenu__listitem > a:hover,
+body .main-menu .navbar__list .submenu__list .submenu__listitem.current > a {
+    background-color: #214740 !important;
+    color: #59DB7C !important;
+}
+body .main-menu .navbar__list .submenu__list .submenu__listitem.current > a {
+    font-weight: 600 !important;
+}
+body .main-menu .navbar__list .submenu__list .submenu__listitem > a:focus-visible {
+    outline: 2px solid #59DB7C !important;
+    outline-offset: 1px !important;
+}
+@media screen and (min-width: 900px) {
+    body .main-menu.is-toggled .navbar__list .submenu__list .submenu__listitem > a {
+        margin-left: -8px;
+        max-width: 124px;
+    }
+}
+
+
+/* v12: keep calendar icon legible in every interactive state. */
+body .param.calendar .calendar--button button {
+    background-color: #59DB7C !important;
+    border: 1px solid #153430 !important;
+    color: #153430 !important;
+}
+body .param.calendar .calendar--button button:hover,
+body .param.calendar .calendar--button button:focus-visible,
+body .param.calendar .calendar--button button.active,
+body .param.calendar .calendar--button button:active {
+    background-color: #C9F6DF !important;
+    border-color: #153430 !important;
+    color: #153430 !important;
+}
+body .param.calendar .calendar--button button .icon-calendar,
+body .param.calendar .calendar--button button:hover .icon-calendar,
+body .param.calendar .calendar--button button:focus-visible .icon-calendar,
+body .param.calendar .calendar--button button.active .icon-calendar,
+body .param.calendar .calendar--button button:active .icon-calendar {
+    fill: #153430 !important;
+    color: #153430 !important;
+}
+body .param.calendar .calendar--button button:focus-visible {
+    outline: 2px solid #153430 !important;
+    outline-offset: 3px !important;
+}
+
+
+/* v13: brighter FI Highlight table headings with Deep Green text and controls. */
+body .table thead,
+body .table thead tr,
+body .table thead th,
+body .table thead td {
+    background-color: #59DB7C !important;
+    color: #153430 !important;
+}
+body .table thead th a,
+body .table thead th span,
+body .table thead th label,
+body .table thead th button,
+body .table thead .sort {
+    color: #153430 !important;
+}
+body .table thead th .icon {
+    fill: #153430 !important;
+}
+body .table thead th:not(:first-child) {
+    border-left: 1px solid rgba(21, 52, 48, 0.25) !important;
+}
+body .table thead th .handle::before {
+    border-bottom-color: #153430 !important;
+}
+body .table thead th .handle::after {
+    border-top-color: #153430 !important;
+}
+/* Keep the select-all control distinct on the brighter table header. */
+body .table thead .checkbox-custom [type='checkbox']:not(:checked):not(:disabled) + label::before {
+    background-color: #FFFFFF !important;
+    border-color: #153430 !important;
+}
+body .table thead .checkbox-custom [type='checkbox']:checked:not(:disabled) + label::before {
+    background-color: #59DB7C !important;
+    border-color: #153430 !important;
+}
+
+
+/* v14: hide the ticket legend only; preserve bulk action controls. */
+body .tickets__legend > div:first-child:not(.bulk-actions) {
+    display: none !important;
+}
+body .tickets__legend > .bulk-actions {
+    margin-left: auto;
+}
+
+/* v15: make the two bulk-action dropdowns the same width for cleaner alignment. */
+body .tickets__legend .bulk-actions .inline-bottom {
+    display: inline-flex !important;
+    width: 230px !important;
+    min-width: 230px !important;
+    vertical-align: middle !important;
+}
+body .tickets__legend .bulk-actions .inline-bottom > select {
+    width: 230px !important;
+    min-width: 230px !important;
+}
+body .tickets__legend .bulk-actions .inline-bottom > .selectize-control {
+    width: 230px !important;
+    min-width: 230px !important;
+    flex: 0 0 230px !important;
+}
+body .tickets__legend .bulk-actions .inline-bottom > .selectize-control .selectize-input,
+body .tickets__legend .bulk-actions .inline-bottom > .selectize-control .selectize-dropdown {
+    width: 230px !important;
+    min-width: 230px !important;
+}
+
+/* Keep the Execute / Assign buttons visually balanced beside the fixed-width dropdowns. */
+body .tickets__legend .bulk-actions .btn.btn-full {
+    min-width: 100px !important;
+}
+
+/* v16: ticket-list layout only; all existing forms and controls retained. */
+/* Let sortable column headings and their arrows determine natural widths. */
+body .main__content.tickets #delete-tickets-form table.ticket-list th:nth-child(2),
+body .main__content.tickets #delete-tickets-form table.ticket-list td:nth-child(2),
+body .main__content.tickets #delete-tickets-form table.ticket-list th:nth-child(3),
+body .main__content.tickets #delete-tickets-form table.ticket-list td:nth-child(3) {
+    max-width: none !important;
+}
+body .main__content.tickets #delete-tickets-form table.ticket-list thead th:not(.table__first_th) {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    white-space: nowrap;
+}
+body .main__content.tickets #delete-tickets-form table.ticket-list thead .sort {
+    height: auto;
+    line-height: 1.3;
+    white-space: nowrap;
+    gap: 6px;
+}
+body .main__content.tickets #delete-tickets-form table.ticket-list thead .sort > .handle {
+    flex: 0 0 6px;
+    margin-left: 0;
+}
+
+/* Keep pagination and bulk actions close to the table, even on one-page lists. */
+body .main__content.tickets #delete-tickets-form > .pagination-wrap {
+    margin: 14px auto 6px !important;
+    min-width: 0;
+}
+body .main__content.tickets #delete-tickets-form > .pagination-wrap .pagination:empty {
+    display: none;
+}
+body .main__content.tickets #delete-tickets-form > .pagination-wrap .pagination__amount {
+    margin-top: 6px !important;
+}
+body .main__content.tickets #delete-tickets-form > .tickets__legend {
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+@media screen and (min-width: 1100px) {
+    body .main__content.tickets #delete-tickets-form:has(> .pagination-wrap):has(> .tickets__legend) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 20px;
+        row-gap: 12px;
+        min-width: 0;
+    }
+    body .main__content.tickets #delete-tickets-form > .table-wrap {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        min-width: 0;
+    }
+    body .main__content.tickets #delete-tickets-form > .pagination-wrap {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: center;
+        align-self: center;
+        margin: 0 !important;
+        max-width: 100%;
+    }
+    body .main__content.tickets #delete-tickets-form > .pagination-wrap .pagination {
+        flex-wrap: wrap;
+    }
+    body .main__content.tickets #delete-tickets-form > .pagination-wrap .pagination:empty + .pagination__amount {
+        margin-top: 0 !important;
+    }
+    body .main__content.tickets #delete-tickets-form > .tickets__legend {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        align-self: center;
+        margin: 0 !important;
+    }
+    body .main__content.tickets #delete-tickets-form > .tickets__legend .bulk-actions {
+        margin: 0 !important;
+    }
+}
+/* On a wide screen, center the count under the entire table, not just the left area. */
+@media screen and (min-width: 1700px) {
+    body .main__content.tickets #delete-tickets-form:has(> .pagination-wrap):has(> .tickets__legend) {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+    body .main__content.tickets #delete-tickets-form > .pagination-wrap {
+        grid-column: 2;
+    }
+    body .main__content.tickets #delete-tickets-form > .tickets__legend {
+        grid-column: 3;
+    }
+}
+
+/* Visual reordering only, scoped to the listing containing both existing forms.
+   Modern browsers support :has(); older browsers retain the original order.
+   The DOM and keyboard navigation order are unchanged. */
+body .main__content.tickets:has(> #delete-tickets-form):has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+body .main__content.tickets:has(> #delete-tickets-form):has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) > h2:has(+ .table-wrap > form#findby) {
+    order: 1;
+    margin: 16px 0 0 !important;
+}
+body .main__content.tickets:has(> #delete-tickets-form):has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) > .table-wrap:has(> form#findby) {
+    order: 2;
+    margin-top: 10px !important;
+}
+body .main__content.tickets:has(> #delete-tickets-form):has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) > h2:has(+ .table-wrap > form[name="showt"]) {
+    order: 3;
+    margin: 20px 0 0 !important;
+}
+body .main__content.tickets:has(> #delete-tickets-form):has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) > .table-wrap:has(> form[name="showt"]) {
+    order: 4;
+    margin-top: 10px !important;
+    margin-bottom: 16px;
+}
+body .main__content.tickets:has(> .table-wrap > form#findby):has(> .table-wrap > form[name="showt"]) > #delete-tickets-form + br {
+    display: none;
+}
+
+/* v17: softer ticket table card styling to match the proposed layout. */
+body .main__content.tickets .table-wrap {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    padding: 12px !important;
+    border: 1px solid rgba(21, 52, 48, 0.08) !important;
+    box-shadow: 0 4px 14px rgba(21, 52, 48, 0.08) !important;
+    background-color: #FFFFFF !important;
+}
+
+body .main__content.tickets .table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+/* Remove the leftover narrow Submitted-column width restriction and harsh cell borders. */
+body .main__content.tickets .table th:nth-child(2),
+body .main__content.tickets .table td:nth-child(2) {
+    max-width: none !important;
+    border: none !important;
+}
+
+body .main__content.tickets .table thead th,
+body .main__content.tickets .table thead td {
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+body .main__content.tickets .table thead th:first-child {
+    border-top-left-radius: 10px !important;
+}
+body .main__content.tickets .table thead th:last-child {
+    border-top-right-radius: 10px !important;
+}
+
+body .main__content.tickets .table tbody td {
+    border-left: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(21, 52, 48, 0.10) !important;
+}
+
+/* Keep row separation subtle rather than grid-heavy. */
+body .main__content.tickets .table tbody tr {
+    border-bottom: none !important;
+}
+
+/* Slightly soften the select-all header cell too. */
+body .main__content.tickets .table thead th.table__first_th,
+body .main__content.tickets .table thead th:first-child {
+    box-shadow: none !important;
+}
+
+
+/* v18: more breathing room and a quieter ticket-list header. */
+@media screen and (min-width: 900px) {
+    body header.header {
+        min-height: 64px !important;
+    }
+    body header.header .header__mobile {
+        min-height: 64px !important;
+    }
+    body header.header .navbar__logo:not(img) {
+        width: 330px !important;
+        height: 54px !important;
+        flex-basis: 330px;
+        background-size: 360px auto !important;
+    }
+    body header.header img.navbar__logo {
+        width: 330px !important;
+    }
+}
+
+/* Match the header-to-filters gap to the filters-to-table gap. */
+body .main__content.tickets:has(> #delete-tickets-form) {
+    padding-top: 24px !important;
+}
+body .main__content.tickets:has(> #delete-tickets-form) > .quick-links {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+body .main__content.tickets #delete-tickets-form > .table-wrap {
+    margin-top: 24px !important;
+}
+
+/* Give the ticket count and bulk-action controls more space above them. */
+body .main__content.tickets #delete-tickets-form > .pagination-wrap {
+    margin-top: 24px !important;
+}
+@media screen and (min-width: 1100px) {
+    body .main__content.tickets #delete-tickets-form:has(> .pagination-wrap):has(> .tickets__legend) {
+        row-gap: 24px;
+    }
+    body .main__content.tickets #delete-tickets-form > .pagination-wrap {
+        margin-top: 0 !important;
+    }
+}
+@media screen and (max-width: 899px) {
+    body .main__content.tickets:has(> #delete-tickets-form) {
+        padding-top: 16px !important;
+    }
+    body .main__content.tickets #delete-tickets-form > .table-wrap {
+        margin-top: 16px !important;
+        overflow-x: auto !important;
+    }
+}
+
+/* Hide only the decorative sort arrows; retain the original sort links. */
+body .main__content.tickets #delete-tickets-form table.ticket-list thead .sort > .handle {
+    display: none !important;
+}
+
+
+/* v19: identify the FI Learn help desk without modifying the official logo. */
+/* Visual label only: preserve the existing sidebar link and collapsed state. */
+body .main-menu .navbar__header > a.navbar__logo {
+    font-size: 0 !important;
+}
+body .main-menu .navbar__header > a.navbar__logo::after {
+    content: "Options";
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: inherit;
+    white-space: nowrap;
+}
+
+/* Keep the original mobile header unchanged on smaller screens. */
+@media screen and (min-width: 1100px) {
+    body header.header .header__mobile {
+        justify-content: flex-start !important;
+    }
+    body header.header .header__mobile > .navbar__logo {
+        order: 0;
+        flex-shrink: 0;
+    }
+    body header.header .header__mobile::before {
+        content: "FI Learn Help Desk";
+        order: 1;
+        display: block;
+        flex: 0 1 auto;
+        margin-left: 8px;
+        padding-left: 20px;
+        border-left: 1px solid rgba(21, 52, 48, 0.35);
+        font-family: 'DM Sans', Arial, sans-serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 30px;
+        color: #153430;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+    body header.header .header__mobile > .header__mobile_actions {
+        order: 2;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+}
+
+
+/* v20: carry the ticket-list card finish into individual ticket pages.
+   Keep the original layout and overflow behaviour so menus and editors work. */
+body .main__content.ticket .ticket__body_block,
+body .main__content.ticket .ticket__params .params--bar,
+body .main__content.ticket .ticket__params .params--block {
+    border-radius: 14px !important;
+    border: 1px solid rgba(21, 52, 48, 0.08) !important;
+    box-shadow: 0 4px 14px rgba(21, 52, 48, 0.08) !important;
+}
+
+/* Round internal panels too; retain existing colours and note semantics. */
+body .main__content.ticket .ticket__body_block .block--timer,
+body .main__content.ticket .ticket__body_block .block--notes .note,
+body .main__content.ticket .ticket__body_block .block--message {
+    border-radius: 10px !important;
+}
+
+/* The action bar divider should be subtle, not a heavy grid line. */
+body .main__content.ticket .ticket__params .params--bar .dropdown {
+    border-left-color: rgba(21, 52, 48, 0.10) !important;
+}
+
+
+/* v21: consistent widths and spacing for the ticket search and bulk actions. */
+/* Match the first two search controls without resizing the advanced filters. */
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options {
+    width: 176px;
+    flex: 0 1 176px;
+    min-width: 0;
+    max-width: 100%;
+}
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options > input[name="q"],
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options > select[name="what"],
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options > .selectize-control,
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options > .selectize-control > .selectize-input {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+}
+/* Existing inline whitespace supplies roughly 4px; add 6px to match the
+   10px gap used by Find ticket / More options. */
+body .main__content.tickets #delete-tickets-form .bulk-actions .inline-bottom + .btn.btn-full {
+    margin-left: 6px !important;
+}
+
+
+/* v22: simplify ticket subject links and assignment indicators.
+   Limit changes to the ticket-list subject column. */
+body .main__content.tickets .table.ticket-list td.subject > svg.icon-assign-plus {
+    display: none !important;
+}
+body .main__content.tickets .table.ticket-list td.subject > svg.icon-assign {
+    vertical-align: -0.15em !important;
+}
+body .main__content.tickets .table.ticket-list td.subject > a.link {
+    text-decoration: none !important;
+}
+body .main__content.tickets .table.ticket-list td.subject > a.link:hover,
+body .main__content.tickets .table.ticket-list td.subject > a.link:focus-visible {
+    text-decoration: underline !important;
+    text-decoration-color: currentColor !important;
+}
+
+/* v23: restore the desktop account controls, and align ticket-list forms. */
+/* Use the existing HESK profile, logout and create-ticket controls rather
+   than introducing replacement controls or JavaScript. */
+@media screen and (min-width: 900px) {
+    body header.header > .header__mobile {
+        order: 0;
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+        justify-content: flex-start !important;
+    }
+    body header.header > .header__right {
+        display: flex !important;
+        order: 1;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px 0 8px !important;
+        border-left: none !important;
+        height: 64px;
+        background: transparent;
+    }
+    body header.header .header__mobile > .navbar__logo:not(img) {
+        flex: 0 1 330px !important;
+        min-width: 0 !important;
+        background-size: contain !important;
+    }
+    body header.header .header__mobile > img.navbar__logo {
+        flex: 0 1 330px !important;
+        min-width: 0 !important;
+    }
+    body header.header:has(> .header__right > a.btn-full[href*="new_ticket.php"]) .header__mobile_actions > [data-action="create-ticket"] {
+        display: none !important;
+    }
+    body header.header .header__right > .btn-full {
+        background: #153430 !important;
+        color: #FFFFFF !important;
+        border-color: #153430 !important;
+        min-width: 0 !important;
+        padding-inline: 14px !important;
+        white-space: nowrap;
+    }
+    body header.header .header__right > .btn-full:hover {
+        background: #C9F6DF !important;
+        color: #153430 !important;
+    }
+    body header.header .profile__user {
+        padding: 0 12px !important;
+        height: 64px;
+    }
+    body header.header .profile__user .user__name p {
+        min-width: 0;
+        max-width: 140px;
+    }
+    body header.header .profile__user .user__name p span,
+    body header.header .profile__user .user__name {
+        color: #153430 !important;
+    }
+    body header.header .profile__user .user__ava {
+        background: #153430 !important;
+        color: #FFFFFF !important;
+    }
+    body header.header .profile__user .icon-chevron-down {
+        fill: #153430 !important;
+    }
+    body header.header .profile__user.active,
+    body header.header .profile__user:hover {
+        background-color: #C9F6DF !important;
+    }
+    body header.header .profile__user .profile__menu {
+        min-width: 210px;
+        border-radius: 0 0 12px 12px !important;
+        box-shadow: 0 4px 14px rgba(21,52,48,.12) !important;
+        border: 1px solid rgba(21,52,48,.12);
+        background: #FFFFFF !important;
+    }
+    body header.header .profile__user .profile__menu .profile--view {
+        padding: 12px !important;
+    }
+    body header.header .profile__user .profile__menu .profile--view .btn-border {
+        background-color: #59DB7C !important;
+        color: #153430 !important;
+        border-color: #153430 !important;
+    }
+    body header.header .profile__user .profile__menu .profile--view .btn-border:hover {
+        background-color: #C9F6DF !important;
+    }
+    body header.header .profile__user .profile__menu .profile--logout {
+        background-color: #EDF6F0 !important;
+        border-radius: 0 0 12px 12px;
+    }
+    body header.header .profile__user .profile__menu .profile--logout a {
+        color: #153430 !important;
+        border-radius: 0 0 12px 12px;
+    }
+    body header.header .profile__user .profile__menu .profile--logout a:hover {
+        background-color: #C9F6DF !important;
+    }
+    body header.header .profile__user .profile__menu .profile--logout .icon-log-out {
+        fill: #153430 !important;
+    }
+}
+/* Retain the FI Learn subtitle at desktop widths where the restored
+   profile has enough room; otherwise prioritise the controls. */
+@media screen and (min-width: 1100px) and (max-width: 1399px) {
+    body header.header .header__mobile::before { display: none !important; }
+}
+@media screen and (min-width: 1400px) {
+    body header.header .header__mobile::before {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 18px;
+    }
+}
+
+/* Bulk-action labels are plain text in the original markup. CSS Grid makes
+   them anonymous grid items and aligns them with their existing controls. */
+body .main__content.tickets #delete-tickets-form .bulk-actions {
+    display: grid !important;
+    grid-template-columns: max-content 230px 100px;
+    grid-auto-flow: row;
+    align-items: center;
+    justify-content: end;
+    column-gap: 10px;
+    row-gap: 8px;
+    text-align: right;
+    max-width: 100%;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions > div:not(.inline-bottom),
+body .main__content.tickets #delete-tickets-form .bulk-actions > input[type="hidden"] {
+    display: none !important;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    justify-self: stretch;
+    box-sizing: border-box;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom > select,
+body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom > .selectize-control,
+body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom > .selectize-control > .selectize-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 1 1 auto !important;
+    box-sizing: border-box;
+    margin: 0 !important;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom > .selectize-control > .selectize-dropdown {
+    width: 100% !important;
+    min-width: 100% !important;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions > .btn.btn-full {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+body .main__content.tickets #delete-tickets-form .bulk-actions .inline-bottom + .btn.btn-full {
+    margin-left: 0 !important;
+}
+@media screen and (max-width: 600px) {
+    body .main__content.tickets #delete-tickets-form .bulk-actions {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr) 88px;
+        justify-content: stretch;
+        text-align: left;
+        gap: 8px 10px;
+    }
+    /* Each text label occupies its own line at narrow widths. */
+    body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom { grid-column: 1; }
+    body .main__content.tickets #delete-tickets-form .bulk-actions > .btn.btn-full { grid-column: 2; }
+    body .main__content.tickets #delete-tickets-form .bulk-actions > .inline-bottom > .selectize-control > .selectize-dropdown { width: auto !important; }
+}
+
+/* Basic Find a ticket search: one row where space permits, wrap naturally
+   on smaller screens. Do not override HESK's show/hide display on #topSubmit2
+   or #divShow2; advanced filters retain their original full-width layout. */
+body .main__content.tickets #findby {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-name {
+    width: auto !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-options {
+    flex: 0 1 176px;
+    width: 176px;
+    min-width: 100px;
+}
+body .main__content.tickets #findby > #topSubmit2 {
+    margin: 0 !important;
+    flex: 0 0 auto;
+}
+body .main__content.tickets #findby > #topSubmit2 > div {
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+body .main__content.tickets #findby > #topSubmit2 .btn {
+    margin: 0 !important;
+}
+body .main__content.tickets #findby > #divShow2 {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+@media screen and (max-width: 600px) {
+    body .main__content.tickets #findby > .search-option:nth-child(-n+2) {
+        flex: 1 1 100%;
+    }
+    body .main__content.tickets #findby > .search-option:nth-child(-n+2) > .search-name {
+        flex-basis: 78px;
+    }
+    body .main__content.tickets #findby > #topSubmit2 {
+        flex: 1 1 100%;
+    }
+}
+
+/* Avoid the existing narrow-desktop overflow pushing the restored profile
+   outside the viewport. Keep wide ticket tables horizontally scrollable. */
+@media screen and (min-width: 900px) and (max-width: 1099px) {
+    body .wrapper > .main { min-width: 0; }
+    body .main__content.tickets #delete-tickets-form > .table-wrap {
+        overflow-x: auto !important;
+    }
+}
+
+/* v24: improve contrast on utility panels and soften the Submit as split button. */
+body .ticket__body_block .block--timer,
+body .ticket__body_block .block--timer.canned-options {
+    background-color: #B7E8C8 !important;
+    border: 1px solid rgba(21, 52, 48, 0.10) !important;
+}
+body .ticket__body_block .block--timer.canned-options .canned-header {
+    border-bottom-color: rgba(21, 52, 48, 0.30) !important;
+}
+
+/* Make the Submit as control feel like the rest of the FI button system. */
+body #submit-as-div .label {
+    background-color: #59DB7C !important;
+    border: 1px solid #153430 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+}
+body #submit-as-div .label span {
+    border: none !important;
+    background-color: #EDF6F0 !important;
+    color: #153430 !important;
+    border-radius: 0 !important;
+}
+body #submit-as-div .label .icon-chevron-down,
+body #submit-as-div .label .icon-chevron-down use {
+    fill: #153430 !important;
+    color: #153430 !important;
+}
+body #submit-as-div .label:hover {
+    background-color: #C9F6DF !important;
+}
+body #submit-as-div .label:hover span {
+    background-color: #F5FBF7 !important;
+}
